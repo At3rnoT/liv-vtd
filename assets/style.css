@@ -260,3 +260,12 @@ img.lq { background-size:cover; background-position:center; }
 
 .offer.n3 { grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:66rem; }
 @media (max-width:860px) { .offer.n3 { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+
+/* one scroll gesture moves to the next section (home and Creative pages) */
+html:has(body.home), html:has(body.snap) { scroll-snap-type:y mandatory; }
+.home main > section, .home main > .invite, .snap main > section, .snap main > .invite { scroll-snap-stop:always; }
+@media (min-width:861px) {
+  .home .split, .home .invite, .home .band, .snap .band, .snap .design { min-height:100svh; }
+  .home .split, .home .invite { display:grid; align-content:center; }
+  .snap .design, .snap .band { display:flex; flex-direction:column; justify-content:center; }
+}

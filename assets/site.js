@@ -134,3 +134,30 @@ document.querySelectorAll('img.lq').forEach((img) => {
   bar.querySelector('button').onclick = () => { set('sk'); bar.remove(); };
   document.body.append(bar);
 })();
+
+// home and Creative pages: one mouse-wheel / trackpad scroll moves to the next section (and back)
+(() => {
+  if (!document.body.matches('.home, .snap') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const parts = () => [...document.querySelectorAll('main > section, main > .invite, footer')];
+  const top = (el) => el.getBoundingClientRect().top + scrollY;
+  let until = 0, last = 0, wanted = null;
+  const jump = (y) => { const max = document.documentElement.scrollHeight - innerHeight; wanted = Math.max(0, Math.min(y, max)); scrollTo({ top: wanted, behavior: 'smooth' }); until = performance.now() + 1000; };
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.target.closest?.('dialog, textarea, input') || document.querySelector('dialog[open]')) return;
+    const now = performance.now(), gap = now - last; last = now;
+    if (now < until || (gap < 120 && wanted !== null && Math.abs(scrollY - wanted) > 2)) { e.preventDefault(); if (now < until + 150) until = Math.max(until, now + 150); return; }
+    const dir = Math.sign(e.deltaY); if (!dir) return;
+    const list = parts(), y = scrollY, vh = innerHeight, tol = 4;
+    let i = 0; list.forEach((s, k) => { if (top(s) <= y + tol) i = k; });
+    const cur = list[i], t = top(cur), b = t + cur.offsetHeight;
+    if (dir > 0) {
+      if (y + vh < b - tol) return;                       // still reading this section: normal scrolling
+      const next = list[i + 1]; if (!next) return;
+      e.preventDefault(); jump(top(next));
+    } else {
+      if (y > t + tol) { if (cur.offsetHeight > vh + tol) return; e.preventDefault(); return jump(t); }
+      const prev = list[i - 1]; if (!prev) return;
+      e.preventDefault(); jump(prev.offsetHeight > vh + tol ? top(prev) + prev.offsetHeight - vh : top(prev));
+    }
+  }, { passive: false });
+})();

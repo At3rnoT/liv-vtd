@@ -225,7 +225,7 @@ ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>$
 ${posts.length && S.show_blog !== false ? `<section class="band"><h2 class="center">${t.stories}</h2>${cards(c, posts.slice(0, 3), 'blog', postKicker)}</section>` : ''}
 ${invitation(c)}` });
 
-  render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
+  render(lang, 'creative/', { cls: 'snap', title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
 ${creativeBlock(c, { full: true })}
 ${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${creative.project_slides?.length ? `<p class="center"><a class="link" href="${c.href(`creative/${slugify(creative.project_slug || 'essay')}/`)}">${t.project} →</a></p>` : ''}</section>` : ''}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
