@@ -1,0 +1,252 @@
+// Turns the files in content/ and media/ into the finished website in dist/.
+// Runs automatically on GitHub after every change. You never need to edit this to add content.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+import { marked } from 'marked';
+
+const PREVIEW = !!process.env.PREVIEW; // links point at index.html, so pages open straight from disk
+const DIST = 'dist';
+const CACHE = '.cache';
+const warnings = [];
+
+const read = (p, fallback = {}) => {
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') return fallback; throw new Error(`Problem in ${p}: ${e.message}`); }
+};
+const folder = (dir) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir).filter(f => f.endsWith('.json'))
+  .map(f => ({ ...read(path.join(dir, f)), slug: slugify(f.replace(/\.json$/, '')) }));
+const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const paras = (s) => String(s ?? '').split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p>${esc(x.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+
+const S = read('content/settings.json');
+const home = read('content/home.json');
+const about = read('content/about.json');
+const portfolio = read('content/portfolio.json');
+const contact = read('content/contact.json');
+const reviews = read('content/reviews.json');
+const faq = read('content/faq.json');
+const galleries = folder('content/galleries').filter(g => g.published !== false)
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
+const posts = folder('content/blog').filter(p => p.published === true)
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+const UI = {
+  sk: { home: 'Domov', portfolio: 'Portfólio', about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
+    view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
+    read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Lokalita fotenia', message: 'Správa',
+    send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
+    privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
+    mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
+  en: { home: 'Home', portfolio: 'Portfolio', about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
+    view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
+    read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'Shooting location', message: 'Message',
+    send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
+    privacy: 'Your details are used only to reply to you and are delivered by the Web3Forms service.',
+    mailapp: 'The button opens your e-mail app.', top: 'Back to top', also: 'More galleries', close: 'Close', prev: 'Previous', next: 'Next', photo: 'photograph', notfound: 'Page not found' },
+};
+
+// ---------- photos: resize once, serve small files to phones ----------
+const images = new Map();
+async function prepare(src) {
+  if (!src || images.has(src)) return;
+  const file = path.join('.', decodeURIComponent(src.replace(/^\//, '')));
+  if (!file.startsWith('media' + path.sep) || !fs.existsSync(file)) { warnings.push(`Photo not found: ${src}`); images.set(src, null); return; }
+  try {
+    const buf = fs.readFileSync(file);
+    const id = slugify(path.parse(file).name) + '-' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+    const meta = await sharp(buf).metadata();
+    const turned = (meta.orientation || 1) >= 5;
+    const [w, h] = turned ? [meta.height, meta.width] : [meta.width, meta.height];
+    const sizes = [...new Set([640, 1200, 2000].map(s => Math.min(s, w)))];
+    for (const s of sizes) {
+      const name = `${id}-${s}.webp`;
+      const cached = path.join(CACHE, name);
+      if (!fs.existsSync(cached)) await sharp(buf).rotate().resize({ width: s }).webp({ quality: 80 }).toFile(cached);
+      fs.copyFileSync(cached, path.join(DIST, 'img', name));
+    }
+    images.set(src, { id, sizes, w, h });
+  } catch (e) { warnings.push(`Could not read photo ${src} (use JPG, PNG or WEBP): ${e.message}`); images.set(src, null); }
+}
+const fileOf = (i, s) => `img/${i.id}-${s}.webp`;
+function pic(root, src, alt = '', sizes = '100vw', cls = '', eager = false) {
+  const i = images.get(src);
+  if (!i) return `<span class="ph ${cls}" role="img" aria-label="${esc(alt)}"></span>`;
+  return `<img class="${cls}" src="${root}${fileOf(i, i.sizes[Math.min(1, i.sizes.length - 1)])}" srcset="${i.sizes.map(s => `${root}${fileOf(i, s)} ${s}w`).join(', ')}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+
+// ---------- page frame ----------
+function render(lang, route, { title, description, image, body, cls = '' }) {
+  const t = UI[lang];
+  const other = lang === 'sk' ? 'en' : 'sk';
+  const dir = (lang === 'en' ? 'en/' : '') + route;
+  const root = '../'.repeat(dir.split('/').filter(Boolean).length);
+  const href = (r, l = lang) => (root + (l === 'en' ? 'en/' : '') + r + (PREVIEW ? 'index.html' : '')) || './';
+  const base = String(S.site_url || '').replace(/\/$/, '');
+  const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${route}`;
+  const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
+  const nav = [['', t.home], ['portfolio/', t.portfolio], ['about/', t.about],
+    ...(S.show_blog !== false ? [['blog/', t.blog]] : []), ...(S.show_faq !== false ? [['faq/', t.faq]] : []), ['contact/', t.contact]];
+  const current = (r) => r === route || (r && route.startsWith(r)) ? ' aria-current="page"' : '';
+  const ctx = { lang, t, root, href, L };
+  const og = images.get(image || home.hero_image);
+  const fullTitle = title ? `${title} – ${S.site_name}` : L(S, 'seo_title');
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(description || L(S, 'seo_description'))}">
+<meta name="keywords" content="${esc(S.seo_keywords)}">
+<link rel="canonical" href="${esc(abs(lang))}">
+<link rel="alternate" hreflang="sk" href="${esc(abs('sk'))}">
+<link rel="alternate" hreflang="en" href="${esc(abs('en'))}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:type" content="website">
+${og ? `<meta property="og:image" content="${esc(base)}/${fileOf(og, og.sizes.at(-1))}">` : ''}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1716'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='22' text-anchor='middle' fill='%23efe8de'%3El%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="${root}assets/style.css">
+</head>
+<body class="${cls}">
+<header class="top">
+  <a class="logo" href="${href('')}">${esc(S.site_name)}</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">${t.menu}</button>
+  <nav id="nav">${nav.map(([r, n]) => `<a href="${href(r)}"${current(r)}>${n}</a>`).join('')}<a class="lang" href="${href(route, other)}" hreflang="${other}">${other.toUpperCase()}</a></nav>
+</header>
+<main>${body(ctx)}</main>
+<footer>
+  <p class="big">${esc(S.owner_name)}</p>
+  <p class="links">${S.email ? `<a href="mailto:${esc(S.email)}">E-mail</a>` : ''}${safeUrl(S.instagram) ? `<a href="${safeUrl(S.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}${safeUrl(S.linkedin) ? `<a href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p>
+  <p class="small">© ${new Date().getFullYear()} ${esc(S.site_name)} · <a href="#">${t.top} ↑</a></p>
+</footer>
+<script src="${root}assets/site.js" defer></script>
+</body>
+</html>`;
+  const out = path.join(DIST, dir);
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'index.html'), html);
+}
+
+// ---------- building blocks ----------
+const cards = ({ L, root, href, t }, list, base, kicker) => `<div class="cards">${list.map(g => `
+  <a class="card" href="${href(`${base}/${g.slug}/`)}">
+    ${pic(root, g.cover || g.photos?.[0], L(g, 'title'), '(max-width: 700px) 90vw, 33vw')}
+    <span class="card-text"><span class="kicker">${esc(kicker(g, L))}</span><span class="card-title">${esc(L(g, 'title'))}</span><span class="more">${base === 'blog' ? t.read : t.view} →</span></span>
+  </a>`).join('')}</div>`;
+const galleryKicker = (g, L) => [L(g, 'country'), g.year].filter(Boolean).join(' · ');
+const postKicker = (p) => p.date ? String(p.date).slice(0, 10).split('-').reverse().join('. ') : '';
+const grid = ({ root, t }, photos = [], title = '') => `<div class="grid" data-lightbox data-close="${t.close}" data-prev="${t.prev}" data-next="${t.next}">${photos.filter(Boolean).map((p, n) => {
+  const i = images.get(p);
+  const r = i ? (i.w / i.h).toFixed(3) : 0.75;
+  const alt = `${title} – ${t.photo} ${n + 1}`;
+  return `<a style="--r:${r}" href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, p, alt, '(max-width: 700px) 100vw, 40vw')}</a>`;
+}).join('')}</div>`;
+const quotes = ({ L, root }) => !reviews.items?.length ? '' : `<section class="words"><span class="vertical" aria-hidden="true">${esc(L(reviews, 'title'))}</span>
+  <div class="quotes">${reviews.items.map(r => `<figure>${r.photo ? pic(root, r.photo, r.name, '120px', 'avatar') : ''}<blockquote>${paras(L(r, 'quote'))}</blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('')}</div></section>`;
+const invitation = ({ L, root, href, t }) => `<section class="invite">${pic(root, home.cta_image, '', '100vw', 'bg')}<div>
+  <h2>${esc(L(home, 'cta_title'))}</h2>${paras(L(home, 'cta_text'))}<a class="button" href="${href('contact/')}">${t.write}</a></div></section>`;
+const heading = (title, sub = '') => `<section class="page-head"><h1>${esc(title)}</h1>${sub ? paras(sub) : ''}</section>`;
+
+// ---------- pages ----------
+function pages(lang) {
+  const t = UI[lang];
+  const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
+
+  render(lang, '', { cls: 'home', body: (c) => `
+<section class="hero">${pic(c.root, home.hero_image, S.owner_name, '100vw', 'bg', true)}
+  <h1><span>${esc(S.logo_left)}</span><small>${esc(L(home, 'hero_tagline'))}</small><span>${esc(S.logo_right)}</span></h1></section>
+<section class="split">
+  <div class="split-photo">${pic(c.root, home.intro_image, S.owner_name, '(max-width: 800px) 100vw, 50vw')}</div>
+  <div class="split-text"><h2>${esc(L(home, 'intro_title'))}</h2>${paras(L(home, 'intro_text'))}<a class="link" href="${c.href('about/')}">${t.more} →</a></div>
+</section>
+${galleries.length ? `<section class="band">${cards(c, galleries.slice(0, 3), 'portfolio', galleryKicker)}<p class="center"><a class="link" href="${c.href('portfolio/')}">${t.all} →</a></p></section>` : ''}
+<section class="split reverse">
+  <div class="split-photo">${pic(c.root, home.statement_image, '', '(max-width: 800px) 100vw, 50vw')}</div>
+  <div class="split-text"><h2 class="statement">${esc(L(home, 'statement_title'))}</h2>${paras(L(home, 'statement_text'))}</div>
+</section>
+${home.featured_photos?.length ? `<section class="taupe"><h2 class="center">${t.selected}</h2>${grid(c, home.featured_photos, t.selected)}</section>` : ''}
+${quotes(c)}
+${posts.length && S.show_blog !== false ? `<section class="band"><h2 class="center">${t.stories}</h2>${cards(c, posts.slice(0, 3), 'blog', postKicker)}</section>` : ''}
+${invitation(c)}` });
+
+  render(lang, 'portfolio/', { title: t.portfolio, body: (c) => `${heading(L(portfolio, 'title'), L(portfolio, 'subtitle'))}
+<section class="band">${cards(c, galleries, 'portfolio', galleryKicker)}</section>${invitation(c)}` });
+
+  for (const g of galleries) {
+    const others = galleries.filter(o => o !== g).slice(0, 3);
+    render(lang, `portfolio/${g.slug}/`, { title: L(g, 'title'), description: L(g, 'description'), image: g.cover, body: (c) => `
+${heading(L(g, 'title'), L(g, 'description'))}<p class="kicker center">${esc(galleryKicker(g, L))}</p>
+<section class="wide">${grid(c, g.photos, L(g, 'title'))}</section>
+${others.length ? `<section class="band"><h2 class="center">${t.also}</h2>${cards(c, others, 'portfolio', galleryKicker)}</section>` : ''}` });
+  }
+
+  render(lang, 'about/', { title: L(about, 'title'), image: about.photo, body: (c) => `${heading(L(about, 'title'))}
+<section class="split"><div class="split-photo">${pic(c.root, about.photo, S.owner_name, '(max-width: 800px) 100vw, 50vw')}</div>
+<div class="split-text prose">${marked.parse(L(about, 'text'))}</div></section>${quotes(c)}${invitation(c)}` });
+
+  render(lang, 'blog/', { title: t.blog, body: (c) => `${heading(t.stories)}<section class="band">${posts.length ? cards(c, posts, 'blog', postKicker) : `<p class="center">${t.soon}</p>`}</section>${invitation(c)}` });
+
+  for (const p of posts) {
+    render(lang, `blog/${p.slug}/`, { title: L(p, 'title'), description: L(p, 'summary'), image: p.cover, body: (c) => `
+${heading(L(p, 'title'), L(p, 'summary'))}<p class="kicker center">${esc(postKicker(p))}</p>
+${p.cover ? `<div class="cover">${pic(c.root, p.cover, L(p, 'title'), '100vw', '', true)}</div>` : ''}
+<article class="prose narrow">${marked.parse(L(p, 'body')).replace(/(<img[^>]+src=")\/media\//g, `$1${c.root}media/`)}</article>
+${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}</section>` : ''}${invitation(c)}` });
+  }
+
+  render(lang, 'faq/', { title: t.faq, body: (c) => `${heading(L(faq, 'title'))}
+<section class="faq narrow">${(faq.items || []).map(i => `<details><summary>${esc(L(i, 'question'))}</summary>${paras(L(i, 'answer'))}</details>`).join('')}</section>${invitation(c)}` });
+
+  render(lang, 'contact/', { title: t.contact, image: contact.image, body: (c) => `
+<section class="split contact"><div class="split-photo">${pic(c.root, contact.image, '', '(max-width: 800px) 100vw, 50vw')}</div>
+<div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${paras(L(contact, 'text'))}<p class="kicker">⌖ ${esc(L(S, 'location'))}</p>
+<form id="contact-form" data-key="${esc(S.web3forms_key)}" data-email="${esc(S.email)}" data-sending="${t.sending}" data-error="${esc(t.error)}" data-success="${esc(L(contact, 'success'))}">
+  <label>${t.name}<input name="name" required autocomplete="name"></label>
+  <label>${t.email}<input name="email" type="email" required autocomplete="email"></label>
+  <label>${t.place}<input name="location" required></label>
+  <label>${t.message}<textarea name="message" rows="5" required></textarea></label>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="button" type="submit">${t.send}</button>
+  <p class="note">${S.web3forms_key ? t.privacy : t.mailapp}</p>
+  <p class="status" role="status"></p>
+</form></div></section>` });
+}
+
+// ---------- go ----------
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(path.join(DIST, 'img'), { recursive: true });
+fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+fs.mkdirSync(CACHE, { recursive: true });
+
+const wanted = new Set([home.hero_image, home.intro_image, home.statement_image, home.cta_image, about.photo, contact.image,
+  ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
+  ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo)]);
+for (const src of wanted) await prepare(src);
+
+for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);
+for (const [pkg, files] of [
+  ['@fontsource/instrument-serif', ['instrument-serif-latin-400-normal', 'instrument-serif-latin-ext-400-normal', 'instrument-serif-latin-400-italic', 'instrument-serif-latin-ext-400-italic']],
+  ['@fontsource-variable/montserrat', ['montserrat-latin-wght-normal', 'montserrat-latin-ext-wght-normal']],
+]) for (const f of files) fs.copyFileSync(`node_modules/${pkg}/files/${f}.woff2`, `${DIST}/assets/${f}.woff2`);
+// photos inserted inside a story's text are served as uploaded
+if (fs.existsSync('media') && posts.some(p => /\/media\//.test(`${p.body_sk}${p.body_en}`))) fs.cpSync('media', `${DIST}/media`, { recursive: true });
+
+pages('sk');
+pages('en');
+
+// addresses used by the previous website keep working
+for (const [from, to] of [['home', ''], ['autumn-seria', 'portfolio/jesenne-momenty/'], ['selected-photography', 'portfolio/autorska-fotografia/']]) {
+  fs.mkdirSync(`${DIST}/${from}`, { recursive: true });
+  const target = `../${to}${PREVIEW ? 'index.html' : ''}`;
+  fs.writeFileSync(`${DIST}/${from}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${target}"><a href="${target}">→</a>`);
+}
+fs.writeFileSync(`${DIST}/404.html`, `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404</title><body style="background:#1a1716;color:#efe8de;font-family:serif;text-align:center;padding:20vh 1rem"><h1>${UI.sk.notfound} / ${UI.en.notfound}</h1><a style="color:inherit" href="/">${esc(S.site_name)}</a>`);
+fs.writeFileSync(`${DIST}/.nojekyll`, '');
+
+const unique = [...new Set(warnings)];
+if (unique.length) console.warn(`\n${unique.length} warning(s):\n` + unique.slice(0, 60).join('\n'));
+console.log(`\nWebsite built: ${galleries.length} galleries, ${posts.length} stories, ${[...images.values()].filter(Boolean).length} photos.`);

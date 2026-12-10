@@ -1,0 +1,36 @@
+{
+  "title_sk": "Časté otázky",
+  "title_en": "Frequently asked questions",
+  "items": [
+    {
+      "question_sk": "Musím vedieť pózovať?",
+      "answer_sk": "Nie. Nemusíš vedieť pózovať ani mať skúsenosti pred objektívom.",
+      "question_en": "Do I need to know how to pose?",
+      "answer_en": "No. You don't need to know how to pose or have any experience in front of a camera."
+    },
+    {
+      "question_sk": "Čo všetko fotíš?",
+      "answer_sk": "Najmä eventovú a dokumentárnu fotografiu, ale aj portréty, lifestyle fotografiu a zvieratá.",
+      "question_en": "What do you photograph?",
+      "answer_en": "Mainly events and documentary work, plus portraits, lifestyle and animals."
+    },
+    {
+      "question_sk": "Kde fotíš?",
+      "answer_sk": "V Bratislave a okolí. Za zaujímavými projektmi rada vycestujem po Slovensku aj do zahraničia.",
+      "question_en": "Where do you shoot?",
+      "answer_en": "In and around Bratislava. I'm happy to travel in Slovakia and abroad for interesting projects."
+    },
+    {
+      "question_sk": "Môžem vziať blízkych alebo zvieracieho parťáka?",
+      "answer_sk": "Áno. Fotím skutočných ľudí, ich blízkych aj zvieracích parťákov.",
+      "question_en": "Can I bring my loved ones or my pet?",
+      "answer_en": "Yes. I photograph real people, the ones they love and their animal companions."
+    },
+    {
+      "question_sk": "Ako si dohodnem fotenie?",
+      "answer_sk": "Napíš mi cez kontaktný formulár, e-mailom alebo na Instagrame a spoločne niečo vymyslíme.",
+      "question_en": "How do I book a shoot?",
+      "answer_en": "Write to me through the contact form, by email or on Instagram and we'll plan it together."
+    }
+  ]
+}

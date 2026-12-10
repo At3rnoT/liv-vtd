@@ -1,0 +1,33 @@
+{
+  "title_sk": "Jesenné momenty",
+  "title_en": "Autumn moments",
+  "year": "2026",
+  "country_sk": "Slovensko",
+  "country_en": "Slovakia",
+  "description_sk": "Jesenná fotografická séria zachytávajúca zvieratá, prírodu a autentické momenty v prirodzenom svetle.",
+  "description_en": "An autumn photo series capturing animals, nature and authentic moments in natural light.",
+  "order": 1,
+  "published": true,
+  "cover": "/media/autumn-01.jpg",
+  "photos": [
+    "/media/autumn-01.jpg",
+    "/media/autumn-02.jpg",
+    "/media/autumn-03.jpg",
+    "/media/autumn-04.jpg",
+    "/media/autumn-05.jpg",
+    "/media/autumn-06.jpg",
+    "/media/autumn-07.jpg",
+    "/media/autumn-08.jpg",
+    "/media/autumn-09.jpg",
+    "/media/autumn-10.jpg",
+    "/media/autumn-11.jpg",
+    "/media/autumn-12.jpg",
+    "/media/autumn-13.jpg",
+    "/media/autumn-14.jpg",
+    "/media/autumn-15.jpg",
+    "/media/autumn-16.jpg",
+    "/media/autumn-17.jpg",
+    "/media/autumn-18.jpg",
+    "/media/autumn-19.jpg"
+  ]
+}

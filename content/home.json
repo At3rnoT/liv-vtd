@@ -1,0 +1,30 @@
+{
+  "hero_image": "/media/home-01.jpg",
+  "hero_tagline_sk": "fotografie, ktoré rozprávajú príbehy",
+  "hero_tagline_en": "photographs that tell stories",
+  "intro_title_sk": "Ahoj, som Liv!",
+  "intro_title_en": "Hi, I'm Liv!",
+  "intro_text_sk": "Som fotografka z Bratislavy, ale za zaujímavými príbehmi veľmi rada vycestujem.\n\nVenujem sa najmä eventovej a dokumentárnej fotografii, ale súčasťou mojej tvorby sú aj portréty, lifestyle fotografia a fotografovanie zvierat.",
+  "intro_text_en": "I'm a photographer from Bratislava, but I love to travel for a good story.\n\nI focus mainly on event and documentary photography, and my work also includes portraits, lifestyle and animal photography.",
+  "intro_image": "/media/home-02.jpg",
+  "statement_title_sk": "Nemusíš byť modelom, aby si mal svoj príbeh ♡",
+  "statement_title_en": "You don't need to be a model to have a story ♡",
+  "statement_text_sk": "Nemusíš vedieť pózovať ani mať skúsenosti pred objektívom. Fotím skutočných ľudí, ich blízkych, zvieracích parťákov a momenty, ktoré stoja za zapamätanie.\n\nVerím, že tie najkrajšie fotografie vznikajú vtedy, keď môžeš byť jednoducho sám sebou. Bez tlaku na dokonalosť, s priestorom na prirodzenosť, emócie a trochu spontánnosti.",
+  "statement_text_en": "You don't need to know how to pose or have any experience in front of a camera. I photograph real people, the ones they love, their animal companions and moments worth remembering.\n\nI believe the most beautiful photographs happen when you can simply be yourself. No pressure to be perfect, with room for being natural, for emotion and a little spontaneity.",
+  "statement_image": "/media/selected-01.jpg",
+  "featured_photos": [
+    "/media/autumn-01.jpg",
+    "/media/autumn-03.jpg",
+    "/media/autumn-05.jpg",
+    "/media/autumn-09.jpg",
+    "/media/selected-02.jpg",
+    "/media/selected-04.jpg",
+    "/media/selected-06.jpg",
+    "/media/selected-08.jpg"
+  ],
+  "cta_title_sk": "Poďme spolu tvoriť",
+  "cta_title_en": "Let's create together",
+  "cta_text_sk": "Máš nápad na fotenie, plánuješ podujatie alebo chceš zachytiť chvíle, na ktorých ti záleží? Napíš mi!",
+  "cta_text_en": "Have an idea for a shoot, planning an event, or want to capture moments that matter to you? Write to me!",
+  "cta_image": "/media/autumn-02.jpg"
+}
