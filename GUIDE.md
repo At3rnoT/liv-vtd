@@ -67,3 +67,10 @@ Until the domain is connected, the site works at `YOUR-USERNAME.github.io/livtd-
 - Website did not change: GitHub → **Actions** tab. A red cross means the last publish failed; the
   previous version stays online. Open it to read the message, or send me a screenshot.
 - Every change is saved in history, so mistakes can be undone.
+
+## Part 4: Running the site on your own computer
+1. Install Node.js 22 or newer from https://nodejs.org (once).
+2. On GitHub open the repository → **Code → Download ZIP** and unpack it (or `git clone` it).
+3. Open a terminal in that folder and run `npm ci` (once).
+4. Run `npm run dev` and open http://localhost:8080. The site rebuilds by itself when you change files in `content/`, `media/` or `assets/`.
+5. `npm run build` makes the finished site in the `dist/` folder: that folder is what you upload to your own hosting.
