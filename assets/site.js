@@ -59,10 +59,16 @@ form?.addEventListener('submit', async (e) => {
   button.disabled = false;
 });
 
-// recommendations carousel: arrows, dots, keyboard and swipe (native scrolling)
+// recommendations carousel: the active card sits in the middle, its neighbours on both sides; loops around
 document.querySelectorAll('[data-carousel]').forEach((root) => {
   const track = root.querySelector('.track');
-  const slides = [...track.children];
+  let slides = [...track.children];
+  if (slides.length < 2) return;
+  while (slides.length < 3) slides = slides.concat(slides.map((s) => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); return c; }));
+  const n = slides.length;
+  const real = Math.max(1, slides.filter((s) => s.getAttribute('aria-hidden') !== 'true').length);
+  root.classList.add('on');
+  root.tabIndex = 0;
   const bar = document.createElement('div');
   bar.className = 'arrows';
   bar.innerHTML = '<button type="button" class="prev">‹</button><span class="dots"></span><button type="button" class="next">›</button>';
@@ -70,15 +76,39 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   const [prev, dotsBox, next] = bar.children;
   prev.setAttribute('aria-label', root.dataset.prev);
   next.setAttribute('aria-label', root.dataset.next);
-  const dots = slides.map((_, n) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(n + 1)); b.onclick = () => go(n); dotsBox.append(b); return b; });
-  const current = () => { const mid = track.scrollLeft + track.clientWidth / 2; return slides.reduce((best, s, n) => Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - mid) ? n : best, 0); };
-  const go = (n) => { n = Math.max(0, Math.min(slides.length - 1, n)); const s = slides[n]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' }); };
-  const fit = (n) => { const cs = getComputedStyle(track); track.style.height = slides[n].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 'px'; };
-  const sync = () => { const n = current(); fit(n); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); };
-  prev.onclick = () => go(current() - 1);
-  next.onclick = () => go(current() + 1);
-  track.addEventListener('scroll', sync, { passive: true });
-  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } });
-  addEventListener('resize', sync);
-  sync();
+  const dots = Array.from({ length: real }, (_, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(k + 1)); b.onclick = () => go(k); dotsBox.append(b); return b; });
+  let active = 0;
+  const offset = (k) => { let d = (k - active) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+  const layout = (first) => {
+    slides.forEach((s, k) => {
+      const o = offset(k), old = Number(s.dataset.pos ?? o);
+      s.classList.toggle('jump', !!first || Math.abs(o - old) > 1);
+      s.style.setProperty('--o', Math.max(-2, Math.min(2, o)));
+      s.dataset.pos = Math.abs(o) > 1 ? 'x' : o;
+      if (o === 0) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+    });
+    dots.forEach((d, k) => k === active % real ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    requestAnimationFrame(() => slides.forEach((s) => s.classList.remove('jump')));
+  };
+  // every card gets the height of the tallest one, so the row stays symmetrical
+  const fit = () => { track.style.removeProperty('--h'); slides.forEach((s) => { s.style.position = 'static'; s.style.height = 'auto'; });
+    const h = Math.max(...slides.map((s) => s.offsetHeight)); slides.forEach((s) => { s.style.position = ''; s.style.height = ''; }); track.style.setProperty('--h', h + 'px'); };
+  const go = (k) => { active = (k + n) % n; layout(false); };
+  prev.onclick = () => go(active - 1);
+  next.onclick = () => go(active + 1);
+  slides.forEach((s, k) => s.addEventListener('click', () => { const o = offset(k); if (o) go(k); }));
+  root.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } });
+  let x0 = null;
+  track.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 50) go(active + (d < 0 ? 1 : -1)); });
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+  fit(); layout(true);
+  addEventListener('load', fit);
 });
+
+// sections fade in softly while scrolling
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('main > section:not(.hero-id)').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
+}

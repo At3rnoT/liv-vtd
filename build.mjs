@@ -112,6 +112,7 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
 <meta property="og:type" content="website">
 ${og ? `<meta property="og:image" content="${esc(base)}/${fileOf(og, og.sizes.at(-1))}">` : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1716'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='22' text-anchor='middle' fill='%23efe8de'%3El%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body class="${cls}">
@@ -158,10 +159,10 @@ const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class
   </div></section>`;
 const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
   <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
-  ${education.schools?.length ? `<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
-    <div class="tile">${pic(root, x.logo, L(x, 'name'), '160px')}</div>
+  ${education.schools?.length ? `${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
+    <div class="tile${x.fill ? ' fill' : ''}">${pic(root, x.logo, L(x, 'name'), '160px')}</div>
     <p class="tile-name">${esc(L(x, 'name'))}</p>${L(x, 'detail') ? `<p class="tile-detail">${esc(L(x, 'detail'))}</p>` : ''}</div>`).join('')}</div>` : ''}
-  ${education.certificates?.length ? `<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
+  ${education.certificates?.length ? `${L(education, 'certs_title') ? `<h3 class="sub-title">${esc(L(education, 'certs_title'))}</h3>` : ''}<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
     const i = images.get(x.image);
     return `<figure><a href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, x.image, L(x, 'title'), '(max-width: 700px) 90vw, 28rem')}</a>
     <figcaption><span class="kicker">${esc([L(x, 'issuer'), x.year].filter(Boolean).join(' · '))}</span><b>${esc(L(x, 'title'))}</b></figcaption></figure>`;

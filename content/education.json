@@ -14,15 +14,16 @@
     {
       "name_sk": "Coursera",
       "name_en": "Coursera",
-      "detail_sk": "Online kurzy",
-      "detail_en": "Online courses",
-      "logo": "/media/education/coursera.png"
+      "detail_sk": "",
+      "detail_en": "",
+      "logo": "/media/education/coursera.png",
+      "fill": true
     },
     {
       "name_sk": "Meta",
       "name_en": "Meta",
-      "detail_sk": "Online kurzy",
-      "detail_en": "Online courses",
+      "detail_sk": "",
+      "detail_en": "",
       "logo": "/media/education/meta.png"
     }
   ],
@@ -43,5 +44,9 @@
       "year": "2024",
       "image": "/media/education/cert-silovy-trening.jpg"
     }
-  ]
+  ],
+  "schools_title_sk": "Štúdium a kurzy",
+  "schools_title_en": "Studies & courses",
+  "certs_title_sk": "Certifikáty",
+  "certs_title_en": "Certificates"
 }
