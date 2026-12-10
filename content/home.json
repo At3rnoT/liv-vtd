@@ -1,11 +1,11 @@
 {
   "hero_image": "/media/profile/liv-portrait.jpg",
-  "hero_tagline_sk": "fotografie, ktoré rozprávajú príbehy",
-  "hero_tagline_en": "photographs that tell stories",
+  "hero_tagline_sk": "fotografia · obsah · marketing",
+  "hero_tagline_en": "photography · content · marketing",
   "intro_title_sk": "Ahoj, som Liv!",
   "intro_title_en": "Hi, I'm Liv!",
-  "intro_text_sk": "Som fotografka z Bratislavy, ale za zaujímavými príbehmi veľmi rada vycestujem.\n\nVenujem sa najmä eventovej a dokumentárnej fotografii, ale súčasťou mojej tvorby sú aj portréty, lifestyle fotografia a fotografovanie zvierat.",
-  "intro_text_en": "I'm a photographer from Bratislava, but I love to travel for a good story.\n\nI focus mainly on event and documentary photography, and my work also includes portraits, lifestyle and animal photography.",
+  "intro_text_sk": "Som fotografka a tvorkyňa obsahu z Bratislavy. Fotím ľudí, zvieratá a príbehy, ale zároveň vediem sociálne siete, tvorím obsah a pomáham s marketingom a komunikáciou.\n\nBaví ma spájať obraz, text a dáta tak, aby spolu rozprávali jeden príbeh – či už ide o fotenie, kampaň alebo malý projekt, ktorý chce byť vidieť.",
+  "intro_text_en": "I'm a photographer and content creator from Bratislava. I photograph people, animals and stories, but I also run social media, create content and help with marketing and communication.\n\nI love combining image, text and data so they tell one story – whether it's a photo shoot, a campaign or a small project that wants to be seen.",
   "intro_image": "/media/profile/liv-portrait.jpg",
   "statement_title_sk": "Nemusíš byť modelom, aby si mal svoj príbeh ♡",
   "statement_title_en": "You don't need to be a model to have a story ♡",
@@ -24,7 +24,7 @@
   ],
   "cta_title_sk": "Poďme spolu tvoriť",
   "cta_title_en": "Let's create together",
-  "cta_text_sk": "Máš nápad na fotenie, plánuješ podujatie alebo chceš zachytiť chvíle, na ktorých ti záleží? Napíš mi!",
-  "cta_text_en": "Have an idea for a shoot, planning an event, or want to capture moments that matter to you? Write to me!",
+  "cta_text_sk": "Máš nápad na fotenie, potrebuješ obsah pre sociálne siete alebo pomoc s marketingom? Napíš mi!",
+  "cta_text_en": "Have an idea for a shoot, need content for social media, or help with marketing? Write to me!",
   "cta_image": "/media/autumn-02.jpg"
 }

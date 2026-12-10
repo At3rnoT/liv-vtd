@@ -42,13 +42,13 @@ const posts = folder('content/blog').filter(p => p.published === true)
 const UI = {
   sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
-    read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Lokalita fotenia', message: 'Správa',
+    read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Čo potrebuješ (fotenie, obsah, marketing…)', message: 'Správa',
     send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
   en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
-    read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'Shooting location', message: 'Message',
+    read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'What you need (photos, content, marketing…)', message: 'Message',
     send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
     privacy: 'Your details are used only to reply to you and are delivered by the Web3Forms service.',
     mailapp: 'The button opens your e-mail app.', top: 'Back to top', also: 'More galleries', close: 'Close', prev: 'Previous', next: 'Next', photo: 'photograph', notfound: 'Page not found' },
@@ -119,7 +119,7 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
 <meta property="og:locale" content="${lang === 'sk' ? 'sk_SK' : 'en_US'}">
 <meta property="og:site_name" content="${esc(S.site_name)}">
 ${og ? `<meta property="og:image" content="${esc(base)}/${fileOf(og, og.sizes.at(-1))}">\n<meta property="og:image:width" content="${og.sizes.at(-1)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
-${route === '' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: S.owner_name, alternateName: S.site_name, jobTitle: lang === 'sk' ? 'Fotografka' : 'Photographer', url: base || undefined, email: S.email || undefined, image: og ? `${base}/${fileOf(og, og.sizes.at(-1))}` : undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' }, sameAs: [S.instagram, S.linkedin].filter(Boolean), description: L(S, 'seo_description') }).replace(/</g, '\\u003c')}</script>` : ''}
+${route === '' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: S.owner_name, alternateName: S.site_name, jobTitle: lang === 'sk' ? 'Fotografka a tvorkyňa obsahu' : 'Photographer & content creator', url: base || undefined, email: S.email || undefined, image: og ? `${base}/${fileOf(og, og.sizes.at(-1))}` : undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' }, sameAs: [S.instagram, S.linkedin].filter(Boolean), description: L(S, 'seo_description') }).replace(/</g, '\\u003c')}</script>` : ''}
 ${/^[a-z0-9]+$/i.test(S.cf_analytics_token || '') ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${S.cf_analytics_token}"}'></script>` : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1716'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='22' text-anchor='middle' fill='%23efe8de'%3El%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className='js'</script>
@@ -184,7 +184,7 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
     return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
 const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services" id="services">
   <h2 class="center">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
-  <div class="offer">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
+  <div class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
   const { L, t } = c;

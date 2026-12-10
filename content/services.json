@@ -1,8 +1,8 @@
 {
-  "title_sk": "Čo fotím",
-  "title_en": "What I photograph",
-  "intro_sk": "Fotím skutočných ľudí, zvieratá a chvíle, ktoré stoja za zapamätanie.",
-  "intro_en": "Real people, animals and moments worth remembering.",
+  "title_sk": "Čo robím",
+  "title_en": "What I do",
+  "intro_sk": "Od fotografie po obsah a marketing – všetko, čo pomáha príbehu, aby bol vidieť.",
+  "intro_en": "From photography to content and marketing – everything that helps a story get seen.",
   "button_sk": "Napíš mi",
   "button_en": "Write to me",
   "items": [
@@ -28,11 +28,25 @@
       "photo": "/media/selected-03.jpg"
     },
     {
-      "title_sk": "Lifestyle",
-      "title_en": "Lifestyle",
-      "text_sk": "Prirodzené fotografie z každodenného života, práce a športu.",
-      "text_en": "Natural photographs of everyday life, work and sport.",
-      "photo": "/media/creative/fitness-02.jpg"
+      "title_sk": "Sociálne siete a obsah",
+      "title_en": "Social media & content",
+      "text_sk": "Plánovanie, tvorba a správa obsahu – od nápadu cez fotku a text až po zverejnenie.",
+      "text_en": "Planning, creating and managing content – from the idea through photo and copy to publishing.",
+      "photo": "/media/creative/fitness-04.jpg"
+    },
+    {
+      "title_sk": "Marketing a komunikácia",
+      "title_en": "Marketing & communication",
+      "text_sk": "Marketing, sociálne siete a interná komunikácia s jednotnou vizuálnou podobou.",
+      "text_en": "Marketing, social media and internal communication with a consistent visual identity.",
+      "photo": "/media/iwoc/plagat-panda.jpg"
+    },
+    {
+      "title_sk": "Ilustrácia a dizajn",
+      "title_en": "Illustration & design",
+      "text_sk": "Ilustrácie, plagáty a produktový dizajn – od zvieracích postavičiek po čiapky a tričká.",
+      "text_en": "Illustrations, posters and product design – from animal characters to caps and T-shirts.",
+      "photo": "/media/iwoc/ciapky.jpg"
     }
   ]
 }
