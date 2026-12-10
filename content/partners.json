@@ -1,0 +1,38 @@
+{
+  "title_sk": "Spolupráce a skúsenosti",
+  "title_en": "Collaborations & experience",
+  "intro_sk": "Firmy a inštitúcie, s ktorými som pracovala alebo spolupracovala.",
+  "intro_en": "Companies and institutions I have worked or collaborated with.",
+  "items": [
+    {
+      "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie SR",
+      "logo": "/media/logos/mirri.png",
+      "link": ""
+    },
+    {
+      "name": "Konfederácia odborových zväzov SR",
+      "logo": "/media/logos/koz.png",
+      "link": ""
+    },
+    {
+      "name": "Dobre využité eurofondy",
+      "logo": "/media/logos/dobre-vyuzite-eurofondy.jpg",
+      "link": ""
+    },
+    {
+      "name": "MATERNA Information & Communications",
+      "logo": "/media/logos/materna.png",
+      "link": ""
+    },
+    {
+      "name": "AIESEC",
+      "logo": "/media/logos/aiesec.png",
+      "link": ""
+    },
+    {
+      "name": "ORBIS IN Media House",
+      "logo": "/media/logos/orbis-in.jpg",
+      "link": ""
+    }
+  ]
+}

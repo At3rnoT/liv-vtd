@@ -1,5 +1,32 @@
 {
-  "title_sk": "Milé slová",
-  "title_en": "Kind words",
-  "items": []
+  "title_sk": "Odporúčania",
+  "title_en": "Recommendations",
+  "intro_sk": "Slová kolegov a mentorov z LinkedInu.",
+  "intro_en": "Words from colleagues and mentors on LinkedIn.",
+  "items": [
+    {
+      "name": "Anton Marcinčin",
+      "role_sk": "Ekonóm a poradca pre verejné politiky | Regionálny rozvoj a strategické poradenstvo",
+      "role_en": "Economist & Public Policy Advisor | Regional Development & Strategic Consulting",
+      "photo": "/media/people/anton-marcincin.jpg",
+      "quote_sk": "Mal som to potešenie viesť Líviu počas jej stáže v Konfederácii odborových zväzov Slovenskej republiky. Pôsobila ako výskumná asistentka pri spracovaní štúdie Slovenský paradox: Nízke mzdy a vysoká cena práce, v rámci ktorej pripravovala podkladové materiály, analytické texty, grafy a tabuľky na základe zdrojov Medzinárodného menového fondu, OECD, Európskej komisie a Rady pre rozpočtovú zodpovednosť.\n\nLívia pristupovala k svojej práci samostatne, zodpovedne a s veľkým dôrazom na detail. Dokázala prepájať analytické myslenie s prehľadnou a kreatívnou prezentáciou informácií. Jej prínos nám pomohol dokončiť štúdiu v stanovenom termíne a v požadovanej kvalite. S istotou ju môžem odporučiť ako spoľahlivú, proaktívnu a schopnú kolegyňu.",
+      "quote_en": "I had the pleasure of supervising Lívia during her internship at the Confederation of Trade Unions of the Slovak Republic. She worked as a research assistant on the study Slovak Paradox: Low Wages and a High Cost of Labour, preparing background materials, analytical texts, charts and tables based on sources from the International Monetary Fund, the OECD, the European Commission and the Council for Budget Responsibility.\n\nLívia approached her work independently, responsibly and with great attention to detail. She was able to combine analytical thinking with a clear and creative presentation of information. Her contribution helped us finish the study on time and to the required standard. I can confidently recommend her as a reliable, proactive and capable colleague."
+    },
+    {
+      "name": "Marek Galány",
+      "role_sk": "Personal banker",
+      "role_en": "Personal banker",
+      "photo": "/media/people/marek-galany.jpg",
+      "quote_sk": "Mal som tú česť spolupracovať s Líviou ako jej mentor a počas celej spolupráce na mňa robila dojem svojou kreativitou, zodpovednosťou a schopnosťou pracovať v tíme. Lívia neustále preukazovala výnimočnú kreativitu a často prichádzala s originálnymi a inovatívnymi riešeniami. Jej schopnosť myslieť nad rámec zaužívaných postupov mala významný prínos pre každý projekt, na ktorom sa podieľala.\n\nLívia je zároveň veľmi zodpovedná a svoju prácu berie vážne. Ku každej úlohe pristupuje dôsledne a dbá na dodržiavanie termínov bez kompromisov v kvalite. Jej silný zmysel pre zodpovednosť a dôraz na detail z nej robia prínos pre akékoľvek pracovné prostredie.\n\nOkrem toho má Lívia výborné schopnosti tímovej spolupráce. Prirodzene spolupracuje s členmi tímu, oceňuje spätnú väzbu a podporuje prostredie otvorenej komunikácie. Jej ochota počúvať, zdieľať a prispôsobovať svoje nápady v rámci tímu z nej robí skutočnú tímovú hráčku.\n\nLíviu zo srdca odporúčam na akúkoľvek pozíciu, ktorá si vyžaduje kreativitu, zodpovednosť a tímovú spoluprácu. Som presvedčený/á, že bude aj naďalej dosahovať vynikajúce výsledky a prinášať veľkú hodnotu každému tímu či projektu, ktorého bude súčasťou.",
+      "quote_en": "I had the honour of working with Lívia as her mentor, and throughout our cooperation she impressed me with her creativity, responsibility and ability to work in a team. Lívia consistently showed exceptional creativity and often came up with original and innovative solutions. Her ability to think beyond established procedures made a significant contribution to every project she took part in.\n\nLívia is also very responsible and takes her work seriously. She approaches every task thoroughly and keeps deadlines without compromising on quality. Her strong sense of responsibility and attention to detail make her an asset to any workplace.\n\nLívia also has excellent teamwork skills. She cooperates naturally with team members, appreciates feedback and supports an environment of open communication. Her willingness to listen, share and adapt her ideas within a team makes her a true team player.\n\nI wholeheartedly recommend Lívia for any position that requires creativity, responsibility and teamwork. I am convinced she will continue to achieve outstanding results and bring great value to any team or project she is part of."
+    },
+    {
+      "name": "Barbora Rakyta-Komendak",
+      "role_sk": "HR and Talent Acquisition Professional",
+      "role_en": "HR and Talent Acquisition Professional",
+      "photo": "/media/people/barbora-rakyta-komendak.jpg",
+      "quote_sk": "Mala som príležitosť spolupracovať s Líviou viac ako šesť mesiacov. Pomáhala našej spoločnosti s marketingom, sociálnymi sieťami a internou komunikáciou. Lívia pracuje systematicky, je kreatívna a vďaka nej získala komunikácia našej spoločnosti jednotnú podobu. Je inteligentná a ambiciózna osobnosť s veľkým potenciálom.",
+      "quote_en": "I had the opportunity to work with Lívia for more than six months. She helped our company with marketing, social media and internal communication. Lívia works systematically, is creative, and thanks to her our company's communication gained a consistent look. She is an intelligent and ambitious person with great potential."
+    }
+  ]
 }

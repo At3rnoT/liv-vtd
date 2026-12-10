@@ -1,0 +1,47 @@
+{
+  "title_sk": "Vzdelanie a certifikáty",
+  "title_en": "Education & certificates",
+  "intro_sk": "Popri fotografovaní sa neustále vzdelávam – na univerzite aj v online kurzoch.",
+  "intro_en": "Alongside photography I keep learning – at university and through online courses.",
+  "schools": [
+    {
+      "name_sk": "Univerzita Komenského v Bratislave",
+      "name_en": "Comenius University Bratislava",
+      "detail_sk": "Filozofická fakulta",
+      "detail_en": "Faculty of Arts",
+      "logo": "/media/education/fif-uk.jpg"
+    },
+    {
+      "name_sk": "Coursera",
+      "name_en": "Coursera",
+      "detail_sk": "Online kurzy",
+      "detail_en": "Online courses",
+      "logo": "/media/education/coursera.png"
+    },
+    {
+      "name_sk": "Meta",
+      "name_en": "Meta",
+      "detail_sk": "Online kurzy",
+      "detail_en": "Online courses",
+      "logo": "/media/education/meta.png"
+    }
+  ],
+  "certificates": [
+    {
+      "title_sk": "Nutrition Expert – kompletný kurz",
+      "title_en": "Nutrition Expert – complete course",
+      "issuer_sk": "MUDr. Boris Bajer",
+      "issuer_en": "MUDr. Boris Bajer",
+      "year": "2023",
+      "image": "/media/education/cert-nutrition-expert.jpg"
+    },
+    {
+      "title_sk": "Dosiahni naturálne maximum – tréning, výživa a suplementácia",
+      "title_en": "Reach your natural maximum – training, nutrition and supplementation",
+      "issuer_sk": "Institut Moderní Výživy",
+      "issuer_en": "Institut Moderní Výživy",
+      "year": "2024",
+      "image": "/media/education/cert-silovy-trening.jpg"
+    }
+  ]
+}

@@ -58,3 +58,27 @@ form?.addEventListener('submit', async (e) => {
   } catch { status.textContent = error; }
   button.disabled = false;
 });
+
+// recommendations carousel: arrows, dots, keyboard and swipe (native scrolling)
+document.querySelectorAll('[data-carousel]').forEach((root) => {
+  const track = root.querySelector('.track');
+  const slides = [...track.children];
+  const bar = document.createElement('div');
+  bar.className = 'arrows';
+  bar.innerHTML = '<button type="button" class="prev">‹</button><span class="dots"></span><button type="button" class="next">›</button>';
+  root.append(bar);
+  const [prev, dotsBox, next] = bar.children;
+  prev.setAttribute('aria-label', root.dataset.prev);
+  next.setAttribute('aria-label', root.dataset.next);
+  const dots = slides.map((_, n) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', String(n + 1)); b.onclick = () => go(n); dotsBox.append(b); return b; });
+  const current = () => { const mid = track.scrollLeft + track.clientWidth / 2; return slides.reduce((best, s, n) => Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - mid) ? n : best, 0); };
+  const go = (n) => { n = Math.max(0, Math.min(slides.length - 1, n)); const s = slides[n]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' }); };
+  const fit = (n) => { const cs = getComputedStyle(track); track.style.height = slides[n].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 'px'; };
+  const sync = () => { const n = current(); fit(n); dots.forEach((d, k) => k === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); };
+  prev.onclick = () => go(current() - 1);
+  next.onclick = () => go(current() + 1);
+  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } });
+  addEventListener('resize', sync);
+  sync();
+});

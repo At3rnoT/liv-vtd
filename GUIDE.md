@@ -26,9 +26,14 @@ Always press **Save** when done. The live website updates by itself in a few min
 | Make a new gallery | Portfolio galleries → **Add entry** → name, photos, cover, **Published** on |
 | Hide a gallery | Turn **Published** off |
 | Write a blog story | Blog / stories → **Add entry** → text, cover, **Published** on |
-| Add a client review | Client reviews → **Add** an item (the section appears once there is one) |
+| Add a recommendation to the carousel | Recommendations (carousel) → **Add** an item: name, job title, text, small photo |
+| Add a certificate or school | Education & certificates → add to **Schools** (logo) or **Certificates** (photo/scan, click-to-enlarge) |
+| Add a company logo | Companies & institutions → **Logos** → add name + logo (optional link) |
+| Change the creative photo selection | Creative selection → **Photos** (Creative page) and **Photos shown on the home page** |
+| Add illustrations / design work | Creative selection → **Illustrations and design** |
+| Change the portrait on the home page | Home page → **Main portrait photo** |
 | Change questions | FAQ |
-| Change texts or photos on pages | Home page / About page / Contact page |
+| Change texts or photos on pages | Home page (texts) / About page / Contact page |
 | Change e-mail, Instagram, menu | Site settings |
 
 **Photo tips**

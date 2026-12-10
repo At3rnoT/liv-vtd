@@ -1,0 +1,51 @@
+{
+  "title_sk": "Kreatívny výber",
+  "title_en": "Creative selection",
+  "intro_sk": "Výber fotografií z rôznych fotení – portréty, zvieratá, príroda a fitness. Celé albumy nájdeš v portfóliu.",
+  "intro_en": "A selection of photographs from different shoots – portraits, animals, nature and fitness. Full albums are in the portfolio.",
+  "photos": [
+    "/media/creative/portret-01.jpg",
+    "/media/creative/macka-03.jpg",
+    "/media/creative/fitness-02.jpg",
+    "/media/creative/priroda-03.jpg",
+    "/media/creative/portret-02.jpg",
+    "/media/creative/macka-01.jpg",
+    "/media/creative/fitness-05.jpg",
+    "/media/creative/priroda-04.jpg",
+    "/media/creative/portret-04.jpg",
+    "/media/creative/macka-04.jpg",
+    "/media/creative/fitness-01.jpg",
+    "/media/creative/priroda-01.jpg",
+    "/media/creative/portret-05.jpg",
+    "/media/creative/macka-02.jpg",
+    "/media/creative/fitness-03.jpg",
+    "/media/creative/priroda-02.jpg",
+    "/media/creative/portret-03.jpg",
+    "/media/creative/fitness-04.jpg"
+  ],
+  "home_photos": [
+    "/media/creative/portret-01.jpg",
+    "/media/creative/macka-03.jpg",
+    "/media/creative/fitness-02.jpg",
+    "/media/creative/priroda-03.jpg",
+    "/media/creative/portret-02.jpg",
+    "/media/creative/macka-01.jpg",
+    "/media/creative/fitness-05.jpg",
+    "/media/creative/priroda-04.jpg"
+  ],
+  "design_title_sk": "Ilustrácia a dizajn",
+  "design_title_en": "Illustration & design",
+  "design_text_sk": "Vizuálny esej o neplatenej a neviditeľnej práci v domácnosti: zvieracie postavičky, dáta a štipka humoru. Prenesené aj na čiapky a tričká.",
+  "design_text_en": "A visual essay on unpaid and invisible domestic work: animal characters, data and a pinch of humour – carried over to caps and T-shirts.",
+  "design": [
+    "/media/iwoc/plagat-macka.jpg",
+    "/media/iwoc/plagat-panda.jpg",
+    "/media/iwoc/plagat-vydra.jpg",
+    "/media/iwoc/plagat-medvedik.jpg",
+    "/media/iwoc/ciapka-vydra.jpg",
+    "/media/iwoc/ciapky.jpg",
+    "/media/iwoc/ciapka-panda.jpg",
+    "/media/iwoc/tricko-zozadu.jpg",
+    "/media/iwoc/tricko-obojstranne.jpg"
+  ]
+}

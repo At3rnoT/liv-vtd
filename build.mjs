@@ -28,6 +28,9 @@ const about = read('content/about.json');
 const portfolio = read('content/portfolio.json');
 const contact = read('content/contact.json');
 const reviews = read('content/reviews.json');
+const education = read('content/education.json');
+const partners = read('content/partners.json');
+const creative = read('content/creative.json');
 const faq = read('content/faq.json');
 const galleries = folder('content/galleries').filter(g => g.published !== false)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
@@ -35,13 +38,13 @@ const posts = folder('content/blog').filter(p => p.published === true)
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 const UI = {
-  sk: { home: 'Domov', portfolio: 'Portfólio', about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
+  sk: { home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
     read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Lokalita fotenia', message: 'Správa',
     send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
-  en: { home: 'Home', portfolio: 'Portfolio', about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
+  en: { home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
     read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'Shooting location', message: 'Message',
     send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
@@ -88,7 +91,7 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
   const base = String(S.site_url || '').replace(/\/$/, '');
   const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${route}`;
   const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
-  const nav = [['', t.home], ['portfolio/', t.portfolio], ['about/', t.about],
+  const nav = [['', t.home], ['portfolio/', t.portfolio], ['creative/', t.creative], ['about/', t.about],
     ...(S.show_blog !== false ? [['blog/', t.blog]] : []), ...(S.show_faq !== false ? [['faq/', t.faq]] : []), ['contact/', t.contact]];
   const current = (r) => r === route || (r && route.startsWith(r)) ? ' aria-current="page"' : '';
   const ctx = { lang, t, root, href, L };
@@ -145,8 +148,35 @@ const grid = ({ root, t }, photos = [], title = '') => `<div class="grid" data-l
   const alt = `${title} – ${t.photo} ${n + 1}`;
   return `<a style="--r:${r}" href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, p, alt, '(max-width: 700px) 100vw, 40vw')}</a>`;
 }).join('')}</div>`;
-const quotes = ({ L, root }) => !reviews.items?.length ? '' : `<section class="words"><span class="vertical" aria-hidden="true">${esc(L(reviews, 'title'))}</span>
-  <div class="quotes">${reviews.items.map(r => `<figure>${r.photo ? pic(root, r.photo, r.name, '120px', 'avatar') : ''}<blockquote>${paras(L(r, 'quote'))}</blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('')}</div></section>`;
+const lightboxAttrs = (t) => `data-lightbox data-close="${t.close}" data-prev="${t.prev}" data-next="${t.next}"`;
+const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class="words" id="reviews">
+  <h2 class="center">${esc(L(reviews, 'title'))}</h2>${L(reviews, 'intro') ? `<p class="center sub">${esc(L(reviews, 'intro'))}</p>` : ''}
+  <div class="carousel" data-carousel data-prev="${esc(t.prev_r)}" data-next="${esc(t.next_r)}">
+    <div class="track" tabindex="0">${reviews.items.map(r => `<figure class="slide">
+      <div class="who">${r.photo ? pic(root, r.photo, r.name, '80px', 'avatar') : ''}<figcaption><b>${esc(r.name)}</b>${L(r, 'role') ? `<span>${esc(L(r, 'role'))}</span>` : ''}</figcaption></div>
+      <blockquote${String(L(r, 'quote')).length > 450 ? ' class="long"' : ''}>${paras(L(r, 'quote'))}</blockquote></figure>`).join('')}</div>
+  </div></section>`;
+const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
+  <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
+  ${education.schools?.length ? `<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
+    <div class="tile">${pic(root, x.logo, L(x, 'name'), '160px')}</div>
+    <p class="tile-name">${esc(L(x, 'name'))}</p>${L(x, 'detail') ? `<p class="tile-detail">${esc(L(x, 'detail'))}</p>` : ''}</div>`).join('')}</div>` : ''}
+  ${education.certificates?.length ? `<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
+    const i = images.get(x.image);
+    return `<figure><a href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, x.image, L(x, 'title'), '(max-width: 700px) 90vw, 28rem')}</a>
+    <figcaption><span class="kicker">${esc([L(x, 'issuer'), x.year].filter(Boolean).join(' · '))}</span><b>${esc(L(x, 'title'))}</b></figcaption></figure>`;
+  }).join('')}</div>` : ''}</section>`;
+const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section class="partners" id="partners">
+  <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
+  <ul class="logos">${partners.items.map(x => { const inner = pic(root, x.logo, x.name, '200px'); const u = safeUrl(x.link);
+    return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
+const creativeBlock = (c, { full = false } = {}) => {
+  const { L, t } = c;
+  const photos = full ? creative.photos : (creative.home_photos?.length ? creative.home_photos : creative.photos);
+  if (!photos?.length) return '';
+  return `<section class="taupe" id="creative">${full ? '' : `<h2 class="center">${esc(L(creative, 'title'))}</h2>${L(creative, 'intro') ? `<p class="center sub">${esc(L(creative, 'intro'))}</p>` : ''}`}
+  ${grid(c, photos, L(creative, 'title'))}${full ? '' : `<p class="center"><a class="link" href="${c.href('creative/')}">${t.more_creative} →</a></p>`}</section>`;
+};
 const invitation = ({ L, root, href, t }) => `<section class="invite">${pic(root, home.cta_image, '', '100vw', 'bg')}<div>
   <h2>${esc(L(home, 'cta_title'))}</h2>${paras(L(home, 'cta_text'))}<a class="button" href="${href('contact/')}">${t.write}</a></div></section>`;
 const heading = (title, sub = '') => `<section class="page-head"><h1>${esc(title)}</h1>${sub ? paras(sub) : ''}</section>`;
@@ -157,21 +187,31 @@ function pages(lang) {
   const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
 
   render(lang, '', { cls: 'home', body: (c) => `
-<section class="hero">${pic(c.root, home.hero_image, S.owner_name, '100vw', 'bg', true)}
-  <h1><span>${esc(S.logo_left)}</span><small>${esc(L(home, 'hero_tagline'))}</small><span>${esc(S.logo_right)}</span></h1></section>
-<section class="split">
-  <div class="split-photo">${pic(c.root, home.intro_image, S.owner_name, '(max-width: 800px) 100vw, 50vw')}</div>
-  <div class="split-text"><h2>${esc(L(home, 'intro_title'))}</h2>${paras(L(home, 'intro_text'))}<a class="link" href="${c.href('about/')}">${t.more} →</a></div>
+<section class="hero-id">
+  <div class="hero-text">
+    <p class="kicker">${esc(L(home, 'hero_tagline'))}</p>
+    <h1><span>${esc(S.logo_left)}</span><span>${esc(S.logo_right)}</span></h1>
+    <h2 class="greet">${esc(L(home, 'intro_title'))}</h2>${paras(L(home, 'intro_text'))}
+    <p class="actions"><a class="button" href="${c.href('portfolio/')}">${t.all}</a><a class="link" href="${c.href('contact/')}">${t.write} →</a></p>
+  </div>
+  <div class="hero-photo">${pic(c.root, home.hero_image, S.owner_name, '(max-width: 860px) 100vw, 50vw', '', true)}</div>
 </section>
-${galleries.length ? `<section class="band">${cards(c, galleries.slice(0, 3), 'portfolio', galleryKicker)}<p class="center"><a class="link" href="${c.href('portfolio/')}">${t.all} →</a></p></section>` : ''}
+${educationBlock(c)}
+${partnersBlock(c)}
+${quotes(c)}
+${creativeBlock(c)}
+${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries.slice(0, 3), 'portfolio', galleryKicker)}<p class="center"><a class="link" href="${c.href('portfolio/')}">${t.all} →</a></p></section>` : ''}
 <section class="split reverse">
   <div class="split-photo">${pic(c.root, home.statement_image, '', '(max-width: 800px) 100vw, 50vw')}</div>
   <div class="split-text"><h2 class="statement">${esc(L(home, 'statement_title'))}</h2>${paras(L(home, 'statement_text'))}</div>
 </section>
-${home.featured_photos?.length ? `<section class="taupe"><h2 class="center">${t.selected}</h2>${grid(c, home.featured_photos, t.selected)}</section>` : ''}
-${quotes(c)}
 ${posts.length && S.show_blog !== false ? `<section class="band"><h2 class="center">${t.stories}</h2>${cards(c, posts.slice(0, 3), 'blog', postKicker)}</section>` : ''}
 ${invitation(c)}` });
+
+  render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
+${creativeBlock(c, { full: true })}
+${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
+${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
 
   render(lang, 'portfolio/', { title: t.portfolio, body: (c) => `${heading(L(portfolio, 'title'), L(portfolio, 'subtitle'))}
 <section class="band">${cards(c, galleries, 'portfolio', galleryKicker)}</section>${invitation(c)}` });
@@ -224,7 +264,9 @@ fs.mkdirSync(CACHE, { recursive: true });
 
 const wanted = new Set([home.hero_image, home.intro_image, home.statement_image, home.cta_image, about.photo, contact.image,
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
-  ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo)]);
+  ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
+  ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.home_photos || []), ...(creative.design || [])]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);
