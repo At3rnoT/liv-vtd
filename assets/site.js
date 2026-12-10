@@ -138,7 +138,7 @@ document.querySelectorAll('img.lq').forEach((img) => {
 // home and Creative pages: one mouse-wheel / trackpad scroll moves to the next section (and back)
 (() => {
   if (!document.body.matches('.home, .snap') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const parts = () => [...document.querySelectorAll('main > section, main > .invite, footer')];
+  const parts = () => [...document.querySelectorAll('main > section, main > .invite')];
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let until = 0, last = 0, wanted = null;
   const jump = (y) => { const max = document.documentElement.scrollHeight - innerHeight; wanted = Math.max(0, Math.min(y, max)); scrollTo({ top: wanted, behavior: 'smooth' }); until = performance.now() + 1000; };

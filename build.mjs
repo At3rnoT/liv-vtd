@@ -170,14 +170,16 @@ const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class
   </div>${safeUrl(S.linkedin) ? `<p class="center all-li"><a class="link" href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">${t.li_all} ↗</a></p>` : ''}</section>`;
 const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
   <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
-  ${education.schools?.length ? `${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
+  <div class="edu-cols">
+  ${education.schools?.length ? `<div class="edu-col">${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
     <div class="tile${x.fill ? ' fill' : ''}">${pic(root, x.logo, L(x, 'name'), '160px')}</div>
-    <p class="tile-name">${esc(L(x, 'name'))}</p>${L(x, 'detail') ? `<p class="tile-detail">${esc(L(x, 'detail'))}</p>` : ''}</div>`).join('')}</div>` : ''}
-  ${education.certificates?.length ? `${L(education, 'certs_title') ? `<h3 class="sub-title">${esc(L(education, 'certs_title'))}</h3>` : ''}<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
+    <p class="tile-name">${esc(L(x, 'name'))}</p>${L(x, 'detail') ? `<p class="tile-detail">${esc(L(x, 'detail'))}</p>` : ''}</div>`).join('')}</div></div>` : ''}
+  ${education.certificates?.length ? `<div class="edu-col">${L(education, 'certs_title') ? `<h3 class="sub-title">${esc(L(education, 'certs_title'))}</h3>` : ''}<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
     const i = images.get(x.image);
     return `<figure><a href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, x.image, L(x, 'title'), '(max-width: 700px) 90vw, 28rem')}</a>
     <figcaption><span class="kicker">${esc([L(x, 'issuer'), x.year].filter(Boolean).join(' · '))}</span><b>${esc(L(x, 'title'))}</b></figcaption></figure>`;
-  }).join('')}</div>` : ''}</section>`;
+  }).join('')}</div></div>` : ''}
+  </div></section>`;
 const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section class="partners" id="partners">
   <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
   <ul class="logos">${partners.items.map(x => { const inner = pic(root, x.logo, x.name, '200px'); const u = safeUrl(x.link);
@@ -225,7 +227,7 @@ ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>$
 ${posts.length && S.show_blog !== false ? `<section class="band"><h2 class="center">${t.stories}</h2>${cards(c, posts.slice(0, 3), 'blog', postKicker)}</section>` : ''}
 ${invitation(c)}` });
 
-  render(lang, 'creative/', { cls: 'snap', title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
+  render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
 ${creativeBlock(c, { full: true })}
 ${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${creative.project_slides?.length ? `<p class="center"><a class="link" href="${c.href(`creative/${slugify(creative.project_slug || 'essay')}/`)}">${t.project} →</a></p>` : ''}</section>` : ''}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
