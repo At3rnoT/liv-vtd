@@ -15,12 +15,12 @@ document.querySelectorAll('[data-lightbox]').forEach((grid) => {
     let i = start, x = null;
     const box = document.createElement('dialog');
     box.className = 'viewer';
-    box.innerHTML = '<img alt=""><button class="x">×</button><button class="p">‹</button><button class="n">›</button>';
-    const [img, close, prev, next] = box.children;
+    box.innerHTML = '<img alt=""><button class="x">×</button><button class="p">‹</button><button class="n">›</button><span class="c"></span>';
+    const [img, close, prev, next, count] = box.children;
     close.setAttribute('aria-label', grid.dataset.close);
     prev.setAttribute('aria-label', grid.dataset.prev);
     next.setAttribute('aria-label', grid.dataset.next);
-    const show = (n) => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].querySelector('img')?.alt || ''; };
+    const show = (n) => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].querySelector('img')?.alt || ''; count.textContent = `${i + 1} / ${links.length}`; [i + 1, i - 1].forEach((k) => { new Image().src = links[(k + links.length) % links.length].href; }); };
     close.onclick = () => box.close();
     prev.onclick = () => show(i - 1);
     next.onclick = () => show(i + 1);
@@ -112,3 +112,25 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll('main > section:not(.hero-id)').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
 }
+
+// photos sharpen up from a blurred preview as they arrive
+document.querySelectorAll('img.lq').forEach((img) => {
+  if (img.complete && img.naturalWidth) return;
+  img.addEventListener('load', () => img.classList.add('ld'), { once: true });
+});
+
+// remember the language; offer English to visitors whose browser is set to English
+(() => {
+  const sw = document.querySelector('.top .lang');
+  if (!sw) return;
+  const get = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
+  const set = (v) => { try { localStorage.setItem('lang', v); } catch {} };
+  sw.addEventListener('click', () => set(sw.hreflang));
+  if (document.documentElement.lang !== 'sk' || get() || !/^en/i.test(navigator.language || '')) return;
+  const bar = document.createElement('div');
+  bar.className = 'lang-hint';
+  bar.innerHTML = `<span>This website is also available in English.</span><a href="${sw.href}">Switch to English</a><button type="button" aria-label="Close">×</button>`;
+  bar.querySelector('a').addEventListener('click', () => set('en'));
+  bar.querySelector('button').onclick = () => { set('sk'); bar.remove(); };
+  document.body.append(bar);
+})();

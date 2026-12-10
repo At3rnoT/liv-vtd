@@ -1,0 +1,38 @@
+{
+  "title_sk": "Čo fotím",
+  "title_en": "What I photograph",
+  "intro_sk": "Fotím skutočných ľudí, zvieratá a chvíle, ktoré stoja za zapamätanie.",
+  "intro_en": "Real people, animals and moments worth remembering.",
+  "button_sk": "Napíš mi",
+  "button_en": "Write to me",
+  "items": [
+    {
+      "title_sk": "Portréty",
+      "title_en": "Portraits",
+      "text_sk": "Prirodzené portréty pre ľudí, ktorí nie sú modelmi. Bez pózovania, s priestorom na emócie.",
+      "text_en": "Natural portraits for people who aren't models. No posing, with room for emotion.",
+      "photo": "/media/creative/portret-01.jpg"
+    },
+    {
+      "title_sk": "Zvieratá",
+      "title_en": "Animals",
+      "text_sk": "Psy, mačky aj kone – samé alebo s ľuďmi, ktorí ich majú radi.",
+      "text_en": "Dogs, cats and horses – on their own or with the people who love them.",
+      "photo": "/media/creative/macka-03.jpg"
+    },
+    {
+      "title_sk": "Eventy a dokument",
+      "title_en": "Events & documentary",
+      "text_sk": "Podujatia a príbehy zo života zachytené tak, ako sa naozaj odohrali.",
+      "text_en": "Events and real-life stories captured the way they really happened.",
+      "photo": "/media/selected-03.jpg"
+    },
+    {
+      "title_sk": "Lifestyle",
+      "title_en": "Lifestyle",
+      "text_sk": "Prirodzené fotografie z každodenného života, práce a športu.",
+      "text_en": "Natural photographs of everyday life, work and sport.",
+      "photo": "/media/creative/fitness-02.jpg"
+    }
+  ]
+}

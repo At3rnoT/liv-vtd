@@ -10,6 +10,7 @@ const PREVIEW = !!process.env.PREVIEW; // links point at index.html, so pages op
 const DIST = 'dist';
 const CACHE = '.cache';
 const warnings = [];
+const allRoutes = new Set();
 
 const read = (p, fallback = {}) => {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
@@ -31,6 +32,7 @@ const reviews = read('content/reviews.json');
 const education = read('content/education.json');
 const partners = read('content/partners.json');
 const creative = read('content/creative.json');
+const services = read('content/services.json');
 const faq = read('content/faq.json');
 const galleries = folder('content/galleries').filter(g => g.published !== false)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
@@ -38,13 +40,13 @@ const posts = folder('content/blog').filter(p => p.published === true)
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 const UI = {
-  sk: { home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
+  sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
     read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Lokalita fotenia', message: 'Správa',
     send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
-  en: { home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
+  en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
     read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'Shooting location', message: 'Message',
     send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
@@ -71,18 +73,20 @@ async function prepare(src) {
       if (!fs.existsSync(cached)) await sharp(buf).rotate().resize({ width: s }).webp({ quality: 80 }).toFile(cached);
       fs.copyFileSync(cached, path.join(DIST, 'img', name));
     }
-    images.set(src, { id, sizes, w, h });
+    const lq = meta.hasAlpha ? '' : 'data:image/webp;base64,' + (await sharp(buf).rotate().resize({ width: 24 }).blur(.6).webp({ quality: 30 }).toBuffer()).toString('base64');
+    images.set(src, { id, sizes, w, h, lq });
   } catch (e) { warnings.push(`Could not read photo ${src} (use JPG, PNG or WEBP): ${e.message}`); images.set(src, null); }
 }
 const fileOf = (i, s) => `img/${i.id}-${s}.webp`;
 function pic(root, src, alt = '', sizes = '100vw', cls = '', eager = false) {
   const i = images.get(src);
   if (!i) return `<span class="ph ${cls}" role="img" aria-label="${esc(alt)}"></span>`;
-  return `<img class="${cls}" src="${root}${fileOf(i, i.sizes[Math.min(1, i.sizes.length - 1)])}" srcset="${i.sizes.map(s => `${root}${fileOf(i, s)} ${s}w`).join(', ')}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  return `<img class="${i.lq ? `lq ${cls}` : cls}"${i.lq ? ` style="background-image:url(${i.lq})"` : ''} src="${root}${fileOf(i, i.sizes[Math.min(1, i.sizes.length - 1)])}" srcset="${i.sizes.map(s => `${root}${fileOf(i, s)} ${s}w`).join(', ')}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
 // ---------- page frame ----------
 function render(lang, route, { title, description, image, body, cls = '' }) {
+  allRoutes.add(route);
   const t = UI[lang];
   const other = lang === 'sk' ? 'en' : 'sk';
   const dir = (lang === 'en' ? 'en/' : '') + route;
@@ -109,19 +113,26 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
 <link rel="alternate" hreflang="sk" href="${esc(abs('sk'))}">
 <link rel="alternate" hreflang="en" href="${esc(abs('en'))}">
 <meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(description || L(S, 'seo_description'))}">
 <meta property="og:type" content="website">
-${og ? `<meta property="og:image" content="${esc(base)}/${fileOf(og, og.sizes.at(-1))}">` : ''}
+<meta property="og:url" content="${esc(abs(lang))}">
+<meta property="og:locale" content="${lang === 'sk' ? 'sk_SK' : 'en_US'}">
+<meta property="og:site_name" content="${esc(S.site_name)}">
+${og ? `<meta property="og:image" content="${esc(base)}/${fileOf(og, og.sizes.at(-1))}">\n<meta property="og:image:width" content="${og.sizes.at(-1)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+${route === '' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: S.owner_name, alternateName: S.site_name, jobTitle: lang === 'sk' ? 'Fotografka' : 'Photographer', url: base || undefined, email: S.email || undefined, image: og ? `${base}/${fileOf(og, og.sizes.at(-1))}` : undefined, address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' }, sameAs: [S.instagram, S.linkedin].filter(Boolean), description: L(S, 'seo_description') }).replace(/</g, '\\u003c')}</script>` : ''}
+${/^[a-z0-9]+$/i.test(S.cf_analytics_token || '') ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${S.cf_analytics_token}"}'></script>` : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1716'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='22' text-anchor='middle' fill='%23efe8de'%3El%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body class="${cls}">
+<a class="skip" href="#main">${t.skip}</a>
 <header class="top">
   <a class="logo" href="${href('')}">${esc(S.site_name)}</a>
   <button class="burger" aria-expanded="false" aria-controls="nav">${t.menu}</button>
   <nav id="nav">${nav.map(([r, n]) => `<a href="${href(r)}"${current(r)}>${n}</a>`).join('')}<a class="lang" href="${href(route, other)}" hreflang="${other}">${other.toUpperCase()}</a></nav>
 </header>
-<main>${body(ctx)}</main>
+<main id="main">${body(ctx)}</main>
 <footer>
   <p class="big">${esc(S.owner_name)}</p>
   <p class="links">${S.email ? `<a href="mailto:${esc(S.email)}">E-mail</a>` : ''}${safeUrl(S.instagram) ? `<a href="${safeUrl(S.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}${safeUrl(S.linkedin) ? `<a href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p>
@@ -155,8 +166,8 @@ const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class
   <div class="carousel" data-carousel data-prev="${esc(t.prev_r)}" data-next="${esc(t.next_r)}">
     <div class="track" tabindex="0">${reviews.items.map(r => `<figure class="slide">
       <div class="who">${r.photo ? pic(root, r.photo, r.name, '80px', 'avatar') : ''}<figcaption><b>${esc(r.name)}</b>${L(r, 'role') ? `<span>${esc(L(r, 'role'))}</span>` : ''}</figcaption></div>
-      <blockquote${String(L(r, 'quote')).length > 450 ? ' class="long"' : ''}>${paras(L(r, 'quote'))}</blockquote></figure>`).join('')}</div>
-  </div></section>`;
+      <blockquote${String(L(r, 'quote')).length > 450 ? ' class="long"' : ''}>${paras(L(r, 'quote'))}</blockquote>${safeUrl(r.link) ? `<a class="link" href="${safeUrl(r.link)}" target="_blank" rel="noopener">${t.li_one} ↗</a>` : ''}</figure>`).join('')}</div>
+  </div>${safeUrl(S.linkedin) ? `<p class="center all-li"><a class="link" href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">${t.li_all} ↗</a></p>` : ''}</section>`;
 const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
   <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
   ${education.schools?.length ? `${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
@@ -171,6 +182,10 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
   <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
   <ul class="logos">${partners.items.map(x => { const inner = pic(root, x.logo, x.name, '200px'); const u = safeUrl(x.link);
     return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
+const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services" id="services">
+  <h2 class="center">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
+  <div class="offer">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
+  <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
   const { L, t } = c;
   const photos = full ? creative.photos : (creative.home_photos?.length ? creative.home_photos : creative.photos);
@@ -201,6 +216,7 @@ ${educationBlock(c)}
 ${partnersBlock(c)}
 ${quotes(c)}
 ${creativeBlock(c)}
+${servicesBlock(c)}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries.slice(0, 3), 'portfolio', galleryKicker)}<p class="center"><a class="link" href="${c.href('portfolio/')}">${t.all} →</a></p></section>` : ''}
 <section class="split reverse">
   <div class="split-photo">${pic(c.root, home.statement_image, '', '(max-width: 800px) 100vw, 50vw')}</div>
@@ -211,8 +227,13 @@ ${invitation(c)}` });
 
   render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
 ${creativeBlock(c, { full: true })}
-${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
+${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${creative.project_slides?.length ? `<p class="center"><a class="link" href="${c.href(`creative/${slugify(creative.project_slug || 'essay')}/`)}">${t.project} →</a></p>` : ''}</section>` : ''}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
+
+  if (creative.project_slides?.length) render(lang, `creative/${slugify(creative.project_slug || 'essay')}/`, { title: L(creative, 'project_title'), description: L(creative, 'project_text').split('\n')[0], image: creative.project_slides[0], body: (c) => `${heading(L(creative, 'project_title'), L(creative, 'project_text'))}
+<section class="wide slides">${grid(c, creative.project_slides, L(creative, 'project_title'))}</section>
+${creative.design?.length ? `<section class="design">${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
+<p class="center back"><a class="link" href="${c.href('creative/')}">← ${t.back}</a></p>${invitation(c)}` });
 
   render(lang, 'portfolio/', { title: t.portfolio, body: (c) => `${heading(L(portfolio, 'title'), L(portfolio, 'subtitle'))}
 <section class="band">${cards(c, galleries, 'portfolio', galleryKicker)}</section>${invitation(c)}` });
@@ -267,7 +288,7 @@ const wanted = new Set([home.hero_image, home.intro_image, home.statement_image,
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.home_photos || []), ...(creative.design || [])]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.home_photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).map(x => x.photo)]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);
@@ -289,6 +310,13 @@ for (const [from, to] of [['home', ''], ['autumn-seria', 'portfolio/jesenne-mome
 }
 fs.writeFileSync(`${DIST}/404.html`, `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404</title><body style="background:#1a1716;color:#efe8de;font-family:serif;text-align:center;padding:20vh 1rem"><h1>${UI.sk.notfound} / ${UI.en.notfound}</h1><a style="color:inherit" href="/">${esc(S.site_name)}</a>`);
 fs.writeFileSync(`${DIST}/.nojekyll`, '');
+{
+  const base = String(S.site_url || '').replace(/\/$/, '');
+  const loc = (l, r) => `${base}/${l === 'en' ? 'en/' : ''}${r}`;
+  const urls = [...allRoutes].sort().map(r => `<url><loc>${loc('sk', r)}</loc><xhtml:link rel="alternate" hreflang="sk" href="${loc('sk', r)}"/><xhtml:link rel="alternate" hreflang="en" href="${loc('en', r)}"/></url>\n<url><loc>${loc('en', r)}</loc><xhtml:link rel="alternate" hreflang="sk" href="${loc('sk', r)}"/><xhtml:link rel="alternate" hreflang="en" href="${loc('en', r)}"/></url>`).join('\n');
+  fs.writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+  fs.writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}`);
+}
 
 const unique = [...new Set(warnings)];
 if (unique.length) console.warn(`\n${unique.length} warning(s):\n` + unique.slice(0, 60).join('\n'));

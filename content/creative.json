@@ -47,5 +47,16 @@
     "/media/iwoc/ciapka-panda.jpg",
     "/media/iwoc/tricko-zozadu.jpg",
     "/media/iwoc/tricko-obojstranne.jpg"
+  ],
+  "project_slug": "essay",
+  "project_title_sk": "Vizuálna esej o neviditeľnej práci",
+  "project_title_en": "A visual essay on invisible work",
+  "project_text_sk": "Niektorá práca je dobre vidieť. Starostlivosť často nie. Skrýva sa v rutinách, pripomienkach, plánovaní, organizovaní, emočnej podpore a v jednoduchom všímaní si, čo treba urobiť.\n\nTáto vizuálna esej skúma neplatenú a často neviditeľnú prácu, ktorá drží každodenný život v chode – cez dáta, jemný humor a rodovo neutrálne zvieracie postavičky.",
+  "project_text_en": "Some work is easy to see. Care often isn't. It hides in routines, reminders, planning, organising, emotional support and simply noticing what needs to be done.\n\nThis visual essay explores the unpaid and often invisible work that keeps everyday life running – through data, gentle humour and gender-neutral animal characters.",
+  "project_slides": [
+    "/media/iwoc/slide-2.jpg",
+    "/media/iwoc/slide-3.jpg",
+    "/media/iwoc/slide-4.jpg",
+    "/media/iwoc/slide-1.jpg"
   ]
 }
