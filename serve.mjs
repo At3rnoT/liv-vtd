@@ -22,7 +22,9 @@ function build() {
 let timer;
 for (const dir of ['content', 'media', 'assets']) fs.watch(dir, { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(build, 600); });
 
+const wait = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="2"><body style="background:#1a1716;color:#efe8de;font:1.1rem system-ui;text-align:center;padding:20vh 1rem"><p>Building the website… this page reloads by itself.</p><p style="opacity:.6;font-size:.9rem">First build takes a minute (photos are being resized). If it stays here, look at the terminal for an error.</p>`;
 http.createServer((req, res) => {
+  if (building || !fs.existsSync('dist/index.html')) { res.writeHead(503, { 'Content-Type': types['.html'], 'Retry-After': '2' }); return res.end(wait); }
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let file = path.join('dist', path.normalize(url).replace(/^(\.\.[/\\])+/, ''));
   if (!file.startsWith('dist')) { res.writeHead(403); return res.end(); }
