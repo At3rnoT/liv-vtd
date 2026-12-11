@@ -52,6 +52,8 @@ Until you do this, the **Send** button opens the visitor's e-mail app.
 2. Paste it into **Site settings → Contact form key** and save.
 3. Send yourself a test message from the live site.
 
+**Or use your own Tally form (optional).** Create the form on tally.so, click **Share**, copy the link (it looks like `https://tally.so/r/abc123`) and paste it into **Site settings → Tally form link**. The form then appears on the Contact page instead of the built-in one, and the answers arrive in Tally as usual. Empty the field to go back to the built-in form.
+
 ## Part 4: Your domain livtd.com
 Do this only when you are happy with the new site, because it replaces the old one.
 1. In GitHub: **Settings → Pages → Custom domain** → `livtd.com` → **Save**.

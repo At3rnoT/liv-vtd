@@ -45,13 +45,13 @@ const UI = {
     read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Čo potrebuješ (fotenie, obsah, marketing…)', message: 'Správa',
     send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
-    mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
+    mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', open_form: 'Otvoriť formulár v novom okne', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
   en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
     read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'What you need (photos, content, marketing…)', message: 'Message',
     send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
     privacy: 'Your details are used only to reply to you and are delivered by the Web3Forms service.',
-    mailapp: 'The button opens your e-mail app.', top: 'Back to top', also: 'More galleries', close: 'Close', prev: 'Previous', next: 'Next', photo: 'photograph', notfound: 'Page not found' },
+    mailapp: 'The button opens your e-mail app.', open_form: 'Open the form in a new window', top: 'Back to top', also: 'More galleries', close: 'Close', prev: 'Previous', next: 'Next', photo: 'photograph', notfound: 'Page not found' },
 };
 
 // ---------- photos: resize once, serve small files to phones ----------
@@ -188,6 +188,7 @@ const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `
   ${L(home, 'world_title') ? `<div class="world-intro"><h2>${esc(L(home, 'world_title'))}</h2>${paras(L(home, 'world_text'))}</div>` : ''}
   <h2 class="center areas">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
   <div class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
+  ${L(services, 'outro') ? `<p class="center outro">${esc(L(services, 'outro'))}</p>` : ''}
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
   const { L, t } = c;
@@ -258,10 +259,13 @@ ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}<
   render(lang, 'faq/', { title: t.faq, body: (c) => `${heading(L(faq, 'title'))}
 <section class="faq narrow">${(faq.items || []).map(i => `<details><summary>${esc(L(i, 'question'))}</summary>${paras(L(i, 'answer'))}</details>`).join('')}</section>${invitation(c)}` });
 
+  const tallyId = (String(S.tally_form || '').trim().match(/^(?:https?:\/\/tally\.so\/(?:r|embed)\/)?([A-Za-z0-9_-]{3,24})(?:[?#/].*)?$/) || [])[1];
+  const tallyBlock = tallyId ? `<div class="tally"><iframe data-tally-src="https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="460" frameborder="0" marginheight="0" marginwidth="0" title="${esc(L(contact, 'title'))}"></iframe></div>
+<p class="note"><a class="link" href="https://tally.so/r/${tallyId}" target="_blank" rel="noopener">${t.open_form} ↗</a></p><script async src="https://tally.so/widgets/embed.js"></script>` : '';
   render(lang, 'contact/', { title: t.contact, image: contact.image, body: (c) => `
 <section class="split contact"><div class="split-photo">${pic(c.root, contact.image, '', '(max-width: 800px) 100vw, 50vw')}</div>
 <div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${paras(L(contact, 'text'))}<p class="kicker">⌖ ${esc(L(S, 'location'))}</p>
-<form id="contact-form" data-key="${esc(S.web3forms_key)}" data-email="${esc(S.email)}" data-sending="${t.sending}" data-error="${esc(t.error)}" data-success="${esc(L(contact, 'success'))}">
+${tallyBlock}${tallyId ? '' : `<form id="contact-form" data-key="${esc(S.web3forms_key)}" data-email="${esc(S.email)}" data-sending="${t.sending}" data-error="${esc(t.error)}" data-success="${esc(L(contact, 'success'))}">
   <label>${t.name}<input name="name" required autocomplete="name"></label>
   <label>${t.email}<input name="email" type="email" required autocomplete="email"></label>
   <label>${t.place}<input name="location" required></label>
@@ -270,7 +274,7 @@ ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}<
   <button class="button" type="submit">${t.send}</button>
   <p class="note">${S.web3forms_key ? t.privacy : t.mailapp}</p>
   <p class="status" role="status"></p>
-</form></div></section>` });
+</form>`}</div></section>` });
 }
 
 // ---------- go ----------
