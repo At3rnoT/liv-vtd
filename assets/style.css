@@ -230,8 +230,9 @@ img.lq { background-size:cover; background-position:center; }
 
 .js .hero-photo img.lq.ld { animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
 .services { padding:clamp(3.5rem, 8vw, 7rem) var(--pad); }
-.tally { background:#f3eee6; border-radius:.3rem; padding:1rem .6rem; margin-top:1.6rem; }
-.tally iframe { display:block; width:100%; border:0; }
+.tally { margin-top:1.4rem; }
+/* Tally renders dark text on a transparent background; inverting it gives light text on the site's dark background */
+.tally iframe { display:block; width:100%; border:0; background:transparent; filter:invert(1) hue-rotate(180deg); color-scheme:light; }
 .outro { max-width:38rem; margin:0 auto 1.4rem; color:var(--muted); line-height:1.7; }
 .world-intro { text-align:center; max-width:46rem; margin:0 auto clamp(2rem, 6vh, 4rem); }
 .world-intro h2 { font-size:clamp(3rem, 9vw, 6.5rem); line-height:.95; margin-bottom:1.2rem; }
