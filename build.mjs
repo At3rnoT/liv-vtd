@@ -186,7 +186,7 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
 const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services world" id="services">
   ${L(home, 'world_title') ? `<div class="world-intro"><h2>${esc(L(home, 'world_title'))}</h2>${paras(L(home, 'world_text'))}</div>` : ''}
   <div id="areas" class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href(`areas/${slugify(x.title_sk)}/`)}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
-  ${L(services, 'outro') ? `<p class="center outro">${esc(L(services, 'outro'))}</p>` : ''}
+  ${L(services, 'outro') ? `<p class="center outro">${esc(L(services, 'outro')).replace(/\n/g, '<br>')}</p>` : ''}
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
   const { L, t } = c;
