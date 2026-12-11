@@ -1,27 +1,27 @@
 {
   "title_sk": "Oblasti mojej tvorby",
   "title_en": "Areas of my work",
-  "outro_sk": "Či už prichádzaš s konkrétnou predstavou, alebo len s prvotným nápadom,\nsom otvorená novým spoluprácam.",
-  "outro_en": "Whether you come with a specific idea or just an initial spark,\nI'm open to new collaborations.",
+  "outro_sk": "Či už prichádzaš s konkrétnou predstavou, alebo len s prvotným nápadom, som otvorená novým spoluprácam.",
+  "outro_en": "Whether you come with a specific idea or just an initial spark, I'm open to new collaborations.",
   "button_sk": "♡ Poďme spolu tvoriť ♡",
   "button_en": "♡ Let's create together ♡",
   "items": [
     {
       "title_sk": "Portréty",
       "title_en": "Portraits",
-      "text_sk": "Prirodzené portréty pre ľudí, ktorí nie sú modelmi. Bez pózovania, s priestorom na emócie.",
-      "text_en": "Natural portraits for people who aren't models. No posing, with room for emotion.",
+      "text_sk": "01",
+      "text_en": "01",
       "photo": "/media/creative/portret-sofa.png",
       "photos": [
         "/media/creative/portret-sofa.png",
-        "/media/creative/portret-01.jpg"
+        "/media/creative/portret-04.jpg"
       ]
     },
     {
       "title_sk": "Zvieratá",
       "title_en": "Animals",
-      "text_sk": "Psy, mačky aj kone – samé alebo s ľuďmi, ktorí ich majú radi.",
-      "text_en": "Dogs, cats and horses – on their own or with the people who love them.",
+      "text_sk": "02",
+      "text_en": "02",
       "photo": "/media/creative/macka-03.jpg",
       "photos": [
         "/media/creative/macka-03.jpg"
@@ -30,25 +30,19 @@
     {
       "title_sk": "Vizuálne príbehy",
       "title_en": "Visual stories",
-      "text_sk": "Atmosféra miest a momentov zachytená v obraze tak, ako ju vnímam ja.",
-      "text_en": "The atmosphere of places and moments captured the way I see them.",
+      "text_sk": "03",
+      "text_en": "03",
       "photo": "/media/creative/vizualne-pribehy.jpg",
       "photos": [
-        "/media/creative/vizualne-pribehy.jpg",
         "/media/selected-03.jpg"
       ]
     },
     {
       "title_sk": "Autorský projekt",
       "title_en": "Personal project",
-      "text_sk": "Moje vlastné projekty – od ilustrácie a dizajnu až po hotový produkt.",
-      "text_en": "My own projects – from illustration and design to a finished product.",
-      "photo": "/media/creative/autorsky-projekt.jpg",
-      "photos": [
-        "/media/creative/autorsky-projekt.jpg",
-        "/media/iwoc/ciapky.jpg",
-        "/media/iwoc/plagat-panda.jpg"
-      ]
+      "text_sk": "04",
+      "text_en": "04",
+      "photo": "/media/creative/autorsky-projekt.jpg"
     }
   ]
 }
