@@ -44,7 +44,7 @@ form?.addEventListener('submit', async (e) => {
   const { key, email, sending, success, error } = form.dataset;
   const status = form.querySelector('.status');
   if (!key) {
-    const body = `${d.message}\n\n${d.name}\n${d.email}\n${d.location}`;
+    const body = `${d.message}\n\n${d.name}\n${d.email}\n${d.topic}`;
     location.href = `mailto:${email}?subject=${encodeURIComponent('Spolupráca – ' + d.name)}&body=${encodeURIComponent(body)}`;
     return;
   }

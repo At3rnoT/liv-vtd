@@ -42,14 +42,14 @@ const posts = folder('content/blog').filter(p => p.published === true)
 const UI = {
   sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
-    read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Meno', email: 'Tvoj e-mail', place: 'Čo potrebuješ (fotenie, obsah, marketing…)', message: 'Správa',
-    send: 'Odoslať', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
+    read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Tvoje meno / názov značky', email: 'Tvoj e-mail', place: 'Predmet spolupráce', message: 'Povedz mi viac o svojej predstave',
+    send: 'Odoslať správu', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', open_form: 'Otvoriť formulár v novom okne', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
   en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
-    read: 'Read', soon: 'The first stories are coming soon.', name: 'Name', email: 'Your e-mail', place: 'What you need (photos, content, marketing…)', message: 'Message',
-    send: 'Send', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
+    read: 'Read', soon: 'The first stories are coming soon.', name: 'Your name / brand name', email: 'Your e-mail', place: 'Subject of collaboration', message: 'Tell me more about your idea',
+    send: 'Send message', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
     privacy: 'Your details are used only to reply to you and are delivered by the Web3Forms service.',
     mailapp: 'The button opens your e-mail app.', open_form: 'Open the form in a new window', top: 'Back to top', also: 'More galleries', close: 'Close', prev: 'Previous', next: 'Next', photo: 'photograph', notfound: 'Page not found' },
 };
@@ -264,11 +264,11 @@ ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}<
 <p class="note"><a class="link" href="https://tally.so/r/${tallyId}" target="_blank" rel="noopener">${t.open_form} ↗</a></p><script async src="https://tally.so/widgets/embed.js"></script>` : '';
   render(lang, 'contact/', { title: t.contact, image: contact.image, body: (c) => `
 <section class="split contact"><div class="split-photo">${pic(c.root, contact.image, '', '(max-width: 800px) 100vw, 50vw')}</div>
-<div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${paras(L(contact, 'text'))}<p class="kicker">⌖ ${esc(L(S, 'location'))}</p>
+<div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${paras(L(contact, 'text'))}
 ${tallyBlock}${tallyId ? '' : `<form id="contact-form" data-key="${esc(S.web3forms_key)}" data-email="${esc(S.email)}" data-sending="${t.sending}" data-error="${esc(t.error)}" data-success="${esc(L(contact, 'success'))}">
   <label>${t.name}<input name="name" required autocomplete="name"></label>
   <label>${t.email}<input name="email" type="email" required autocomplete="email"></label>
-  <label>${t.place}<input name="location" required></label>
+  <label>${t.place}<input name="topic" required></label>
   <label>${t.message}<textarea name="message" rows="5" required></textarea></label>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="button" type="submit">${t.send}</button>
