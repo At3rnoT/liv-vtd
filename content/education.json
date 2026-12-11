@@ -1,36 +1,37 @@
 {
   "title_sk": "Vzdelanie a certifikáty",
   "title_en": "Education & certificates",
-  "intro_sk": "Popri fotografovaní sa neustále vzdelávam – na univerzite aj v online kurzoch.",
-  "intro_en": "Alongside photography I keep learning – at university and through online courses.",
+  "intro_sk": "",
+  "intro_en": "",
   "schools": [
     {
       "name_sk": "Univerzita Komenského v Bratislave",
       "name_en": "Comenius University Bratislava",
-      "detail_sk": "Filozofická fakulta",
-      "detail_en": "Faculty of Arts",
-      "logo": "/media/education/fif-uk.jpg"
+      "detail_sk": "Sociológia a sociálna antropológia",
+      "detail_en": "Sociology and Social Anthropology",
+      "logo": "/media/education/fif-uk.jpg",
+      "fill": true
     },
     {
       "name_sk": "Coursera",
       "name_en": "Coursera",
-      "detail_sk": "",
-      "detail_en": "",
+      "detail_sk": "Marketing, obsahová stratégia a sociálne médiá",
+      "detail_en": "Marketing, content strategy and social media",
       "logo": "/media/education/coursera.png",
       "fill": true
     },
     {
       "name_sk": "Meta",
       "name_en": "Meta",
-      "detail_sk": "",
-      "detail_en": "",
+      "detail_sk": "Digitálna komunikácia a online reklama",
+      "detail_en": "Digital communication and online advertising",
       "logo": "/media/education/meta.png"
     }
   ],
   "certificates": [
     {
-      "title_sk": "Nutrition Expert – kompletný kurz",
-      "title_en": "Nutrition Expert – complete course",
+      "title_sk": "Nutrition Expert – komplexný kurz výživy",
+      "title_en": "Nutrition Expert – comprehensive nutrition course",
       "issuer_sk": "MUDr. Boris Bajer",
       "issuer_en": "MUDr. Boris Bajer",
       "year": "2023",
@@ -47,6 +48,6 @@
   ],
   "schools_title_sk": "Štúdium a kurzy",
   "schools_title_en": "Studies & courses",
-  "certs_title_sk": "Certifikáty",
-  "certs_title_en": "Certificates"
+  "certs_title_sk": "Odborné certifikáty",
+  "certs_title_en": "Professional certificates"
 }

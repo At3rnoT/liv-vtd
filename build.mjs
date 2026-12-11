@@ -171,14 +171,14 @@ const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class
 const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
   <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
   <div class="edu-cols">
-  ${education.schools?.length ? `<div class="edu-col">${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
+  ${education.certificates?.length ? `<div class="edu-col edu-certs">${L(education, 'certs_title') ? `<h3 class="sub-title">${esc(L(education, 'certs_title'))}</h3>` : ''}<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
+    const i = images.get(x.image);
+    return `<figure style="--ar:${i ? (i.w / i.h).toFixed(4) : 1}"><a href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, x.image, L(x, 'title'), '(max-width: 700px) 90vw, 28rem')}</a>
+    <figcaption><b>${esc(L(x, 'title'))}</b><span class="kicker">${esc([L(x, 'issuer'), x.year].filter(Boolean).join(' · '))}</span></figcaption></figure>`;
+  }).join('')}</div></div>` : ''}
+  ${education.schools?.length ? `<div class="edu-col edu-schools">${L(education, 'schools_title') ? `<h3 class="sub-title">${esc(L(education, 'schools_title'))}</h3>` : ''}<div class="tiles">${education.schools.map(x => `<div class="tile-wrap">
     <div class="tile${x.fill ? ' fill' : ''}">${pic(root, x.logo, L(x, 'name'), '160px')}</div>
     <p class="tile-name">${esc(L(x, 'name'))}</p>${L(x, 'detail') ? `<p class="tile-detail">${esc(L(x, 'detail'))}</p>` : ''}</div>`).join('')}</div></div>` : ''}
-  ${education.certificates?.length ? `<div class="edu-col">${L(education, 'certs_title') ? `<h3 class="sub-title">${esc(L(education, 'certs_title'))}</h3>` : ''}<div class="certs" ${lightboxAttrs(t)}>${education.certificates.map(x => {
-    const i = images.get(x.image);
-    return `<figure><a href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, x.image, L(x, 'title'), '(max-width: 700px) 90vw, 28rem')}</a>
-    <figcaption><span class="kicker">${esc([L(x, 'issuer'), x.year].filter(Boolean).join(' · '))}</span><b>${esc(L(x, 'title'))}</b></figcaption></figure>`;
-  }).join('')}</div></div>` : ''}
   </div></section>`;
 const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section class="partners" id="partners">
   <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
@@ -207,10 +207,8 @@ function pages(lang) {
   render(lang, '', { cls: 'home', body: (c) => `
 <section class="hero-id">
   <div class="hero-text">
-    <p class="kicker">${esc(L(home, 'hero_tagline'))}</p>
-    <h1><span>${esc(S.logo_left)}</span><span>${esc(S.logo_right)}</span></h1>
-    <h2 class="greet">${esc(L(home, 'intro_title'))}</h2>${paras(L(home, 'intro_text'))}
-    <p class="actions"><a class="button" href="${c.href('portfolio/')}">${t.all}</a><a class="link" href="${c.href('contact/')}">${t.write} →</a></p>
+    <h1 class="greet">${esc(L(home, 'intro_title'))}</h1>${paras(L(home, 'intro_text'))}
+    <p class="actions"><a class="button" href="${c.href('portfolio/')}">${esc(L(home, 'hero_button') || t.all)}</a><a class="link" href="${c.href('contact/')}">${esc(L(home, 'hero_link') || t.write)} →</a></p>
   </div>
   <div class="hero-photo">${pic(c.root, home.hero_image, S.owner_name, '(max-width: 860px) 100vw, 50vw', '', true)}</div>
 </section>
