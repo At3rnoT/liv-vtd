@@ -95,7 +95,7 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
   const base = String(S.site_url || '').replace(/\/$/, '');
   const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${route}`;
   const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
-  const nav = [['', t.home], ['creative/', t.creative], ['contact/', t.contact]];
+  const nav = [['', t.home], ...(S.show_creative ? [['creative/', t.creative]] : []), ['contact/', t.contact]];
   const current = (r) => r === route || (r && route.startsWith(r)) ? ' aria-current="page"' : '';
   const ctx = { lang, t, root, href, L };
   const og = images.get(image || home.hero_image);
