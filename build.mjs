@@ -18,6 +18,7 @@ const read = (p, fallback = {}) => {
 };
 const folder = (dir) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir).filter(f => f.endsWith('.json'))
   .map(f => ({ ...read(path.join(dir, f)), slug: slugify(f.replace(/\.json$/, '')) }));
+const ASSET_V = crypto.createHash('sha1').update(fs.readFileSync('assets/style.css')).update(fs.readFileSync('assets/site.js')).digest('hex').slice(0, 8);
 const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paras = (s) => String(s ?? '').split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p>${esc(x.trim()).replace(/\n/g, '<br class="dbr">')}</p>`).join('');
@@ -122,7 +123,7 @@ ${route === '' ? `<script type="application/ld+json">${JSON.stringify({ '@contex
 ${/^[a-z0-9]+$/i.test(S.cf_analytics_token || '') ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${S.cf_analytics_token}"}'></script>` : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1716'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='22' text-anchor='middle' fill='%23efe8de'%3El%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className='js'</script>
-<link rel="stylesheet" href="${root}assets/style.css">
+<link rel="stylesheet" href="${root}assets/style.css?v=${ASSET_V}">
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">${t.skip}</a>
@@ -137,7 +138,7 @@ ${/^[a-z0-9]+$/i.test(S.cf_analytics_token || '') ? `<script defer src="https://
   <p class="links">${S.email ? `<a href="mailto:${esc(S.email)}">E-mail</a>` : ''}${safeUrl(S.instagram) ? `<a href="${safeUrl(S.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}${safeUrl(S.linkedin) ? `<a href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p>
   <p class="small">© ${new Date().getFullYear()} ${esc(S.site_name)} · <a href="#">${t.top} ↑</a></p>
 </footer>
-<script src="${root}assets/site.js" defer></script>
+<script src="${root}assets/site.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
   const out = path.join(DIST, dir);
