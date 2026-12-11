@@ -333,8 +333,12 @@ img.lq { background-size:cover; background-position:center; }
   .home .taupe .grid a { flex:0 1 calc(var(--r) * 24vh); }
 }
 
-#areas { scroll-margin-top:6rem; }
 .offer-item img.lq { background-image:none !important; }
 
 .offer-item:nth-child(2) img, .offer-item:nth-child(2) .ph { aspect-ratio:4/3; }
 .offer-item { align-self:start; }
+
+.world-intro { scroll-margin-top:4.5rem; }
+.area-sec { margin-bottom:2.2rem; }
+.area-sec h2 { font:400 .72rem/1.4 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 1rem; text-align:left; }
+@media (max-width:860px) { .dbr { display:none; } }
