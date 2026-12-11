@@ -196,7 +196,8 @@ const creativeBlock = (c, { full = false } = {}) => {
   return `<section class="taupe" id="creative">${full ? '' : `<h2 class="center">${esc(L(creative, 'title'))}</h2>${L(creative, 'intro') ? `<p class="center sub">${esc(L(creative, 'intro'))}</p>` : ''}`}
   ${grid(c, photos, L(creative, 'title'))}${full ? '' : `<p class="center"><a class="link" href="${c.href('creative/')}">${t.more_creative} →</a></p>`}</section>`;
 };
-const invitation = ({ L, root, href, t }) => `<section class="invite">${pic(root, home.cta_image, '', '100vw', 'bg')}<div>
+const invitation = () => '';
+const invitationOld = ({ L, root, href, t }) => `<section class="invite">${pic(root, home.cta_image, '', '100vw', 'bg')}<div>
   <h2>${esc(L(home, 'cta_title'))}</h2>${paras(L(home, 'cta_text'))}<a class="button" href="${href('contact/')}">${t.write}</a></div></section>`;
 const heading = (title, sub = '') => `<section class="page-head"><h1>${esc(title)}</h1>${sub ? paras(sub) : ''}</section>`;
 
