@@ -9,8 +9,7 @@
 @font-face { font-family:'Montserrat'; font-weight:100 900; src:url(montserrat-latin-ext-wght-normal.woff2) format('woff2'); font-display:swap; unicode-range:U+0100-024F, U+1E00-1EFF; }
 
 *, *::before, *::after { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-snap-type:y proximity; }
-main > section, main > .invite, footer { scroll-snap-align:start; }
+html { scroll-behavior:smooth; }
 .js main > section:not(.hero-id) { transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
 .js main > section.reveal:not(.in) { opacity:0; transform:translateY(2rem); }
 @media (min-width:861px) { .home .edu, .home .partners, .home .words, .home .taupe, .home .band { min-height:100svh; display:flex; flex-direction:column; justify-content:center; } }
@@ -206,7 +205,7 @@ footer .small { font-size:.7rem; color:var(--muted); margin-top:2.5rem; }
   .card { flex-basis:100%; max-width:26rem; }
   .grid a { flex-basis:calc(var(--r) * 11rem); }
 }
-@media (prefers-reduced-motion:reduce) { .js main > section.reveal:not(.in) { opacity:1; transform:none; } html { scroll-snap-type:none; } * { transition:none !important; scroll-behavior:auto !important; } }
+@media (prefers-reduced-motion:reduce) { .js main > section.reveal:not(.in) { opacity:1; transform:none; } * { transition:none !important; scroll-behavior:auto !important; } }
 
 /* smooth feel */
 @view-transition { navigation: auto; }
@@ -271,8 +270,6 @@ img.lq { background-size:cover; background-position:center; }
 @media (max-width:860px) { .offer.n3 { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 
 /* one scroll gesture moves to the next section (home and Creative pages) */
-html:has(body.home), html:has(body.snap) { scroll-snap-type:y mandatory; }
-.home main > section, .home main > .invite, .snap main > section, .snap main > .invite { scroll-snap-stop:always; }
 @media (min-width:861px) {
   .home .split, .home .invite, .home .band, .snap .band, .snap .design { min-height:100svh; }
   .home .split, .home .invite { display:grid; align-content:center; }
