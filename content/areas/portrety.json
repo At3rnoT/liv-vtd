@@ -1,0 +1,14 @@
+{
+  "title_sk": "Portréty",
+  "title_en": "Portraits",
+  "text_sk": "01",
+  "text_en": "01",
+  "photo": "/media/creative/portret-sofa.png",
+  "photos": [
+    "/media/creative/portret-sofa.png",
+    "/media/creative/portret-04.jpg"
+  ],
+  "sections": [],
+  "order": 1,
+  "published": true
+}

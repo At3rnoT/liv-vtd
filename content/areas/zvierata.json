@@ -1,0 +1,13 @@
+{
+  "title_sk": "Zvieratá",
+  "title_en": "Animals",
+  "text_sk": "02",
+  "text_en": "02",
+  "photo": "/media/creative/macka-03.jpg",
+  "photos": [
+    "/media/creative/macka-03.jpg"
+  ],
+  "sections": [],
+  "order": 2,
+  "published": true
+}

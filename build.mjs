@@ -20,6 +20,7 @@ const folder = (dir) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir).filter(f 
   .map(f => ({ ...read(path.join(dir, f)), slug: slugify(f.replace(/\.json$/, '')) }));
 const ASSET_V = crypto.createHash('sha1').update(fs.readFileSync('assets/style.css')).update(fs.readFileSync('assets/site.js')).digest('hex').slice(0, 8);
 const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
+const areas = folder('content/areas').filter(a => a.published !== false).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const paras = (s) => String(s ?? '').split(/\n\s*\n/).filter(x => x.trim()).map(x => `<p>${esc(x.trim()).replace(/\n/g, '<br class="dbr">')}</p>`).join('');
 const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? esc(u) : '';
@@ -184,9 +185,9 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
   <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
   <ul class="logos">${partners.items.map(x => { const inner = pic(root, x.logo, x.name, '200px'); const u = safeUrl(x.link);
     return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
-const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services world" id="services">
+const servicesBlock = ({ L, root, href, t }) => !areas.length ? '' : `<section class="services world" id="services">
   ${L(home, 'world_title') ? `<div id="areas" class="world-intro"><h2>${esc(L(home, 'world_title'))}</h2>${paras(L(home, 'world_text'))}</div>` : ''}
-  <div class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href(`areas/${slugify(x.title_sk)}/`)}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
+  <div class="offer n${areas.length % 3 === 0 ? 3 : 4}">${areas.map(x => `<a class="offer-item" href="${href(`areas/${x.slug}/`)}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
   ${L(services, 'outro') ? `<p class="center outro">${esc(L(services, 'outro')).replace(/\n/g, '<br>')}</p>` : ''}
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
@@ -231,8 +232,8 @@ ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>$
 ${creative.design?.length ? `<section class="design">${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
 <p class="center back"><a class="link" href="${c.href('creative/')}">← ${t.back}</a></p>${invitation(c)}` });
 
-  for (const x of services.items || []) {
-    render(lang, `areas/${slugify(x.title_sk)}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
+  for (const x of areas) {
+    render(lang, `areas/${x.slug}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
 ${heading(L(x, 'title'), L(x, 'text'))}
 ${x.photos?.length ? `<section class="wide">${grid(c, x.photos, L(x, 'title'))}</section>` : (x.sections || []).some(s => s.photos?.length) ? '' : `<p class="center">${t.area_soon}</p>`}
 ${(x.sections || []).filter(s => s.photos?.length).map((s, n) => `<section class="wide area-sec"><h2>${String(n + 1).padStart(2, '0')} — ${esc(L(s, 'title'))}</h2>${grid(c, s.photos, L(s, 'title'))}</section>`).join('')}
@@ -296,7 +297,7 @@ const wanted = new Set([home.hero_image, home.intro_image, home.cta_image, about
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...areas.flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);

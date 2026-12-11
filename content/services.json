@@ -4,45 +4,5 @@
   "outro_sk": "Či už prichádzaš s konkrétnou predstavou, alebo len s prvotným nápadom, som otvorená novým spoluprácam.",
   "outro_en": "Whether you come with a specific idea or just an initial spark, I'm open to new collaborations.",
   "button_sk": "♡ Poďme spolu tvoriť ♡",
-  "button_en": "♡ Let's create together ♡",
-  "items": [
-    {
-      "title_sk": "Portréty",
-      "title_en": "Portraits",
-      "text_sk": "01",
-      "text_en": "01",
-      "photo": "/media/creative/portret-sofa.png",
-      "photos": [
-        "/media/creative/portret-sofa.png",
-        "/media/creative/portret-04.jpg"
-      ]
-    },
-    {
-      "title_sk": "Zvieratá",
-      "title_en": "Animals",
-      "text_sk": "02",
-      "text_en": "02",
-      "photo": "/media/creative/macka-03.jpg",
-      "photos": [
-        "/media/creative/macka-03.jpg"
-      ]
-    },
-    {
-      "title_sk": "Vizuálne príbehy",
-      "title_en": "Visual stories",
-      "text_sk": "03",
-      "text_en": "03",
-      "photo": "/media/creative/vizualne-pribehy.jpg",
-      "photos": [
-        "/media/selected-03.jpg"
-      ]
-    },
-    {
-      "title_sk": "Autorský projekt",
-      "title_en": "Personal project",
-      "text_sk": "04",
-      "text_en": "04",
-      "photo": "/media/creative/autorsky-projekt.jpg"
-    }
-  ]
+  "button_en": "♡ Let's create together ♡"
 }
