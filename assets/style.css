@@ -294,11 +294,10 @@ img.lq { background-size:cover; background-position:center; }
   .home .slide blockquote { font-size:clamp(.88rem, 2.2vh, 1.15rem); line-height:1.6; }
   .home .slide blockquote.long { font-size:clamp(.8rem, 1.95vh, 1.02rem); line-height:1.55; }
   .home .taupe .grid a { flex:var(--r) 1 calc(var(--r) * 27vh); }
-  .home .offer.n4 { --ih:min(32vh, 22rem); grid-template-columns:repeat(4, calc(var(--ih) * .8)); justify-content:center; align-items:start; gap:1.4rem; max-width:none; }
+  .home .offer.n4 { --ih:min(38vh, 26rem); grid-template-columns:repeat(4, calc(var(--ih) * .8)); justify-content:space-evenly; align-items:start; gap:1rem; max-width:none; }
   .home .offer.n3, .home .offer { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1rem; max-width:86rem; margin-bottom:1.8rem; }
   .home .offer-text b { font-size:1.2rem; } .home .offer-text span { font-size:.76rem; line-height:1.6; }
   .home .offer-item img, .home .offer-item .ph { aspect-ratio:4/5; height:auto; }
-  .home .offer-item:nth-child(2) img, .home .offer-item:nth-child(2) .ph { aspect-ratio:4/3; }
   .home .world-intro { margin-bottom:clamp(1rem, 3vh, 2.4rem); }
   .home .world-intro h2 { font-size:clamp(2.4rem, min(7.5vw, 8.8vh), 6rem); margin-bottom:.5rem; }
   .home .world-intro p { font-size:clamp(.9rem, 2.2vh, 1.05rem); line-height:1.7; }
@@ -335,7 +334,6 @@ img.lq { background-size:cover; background-position:center; }
 
 .offer-item img.lq { background-image:none !important; }
 
-.offer-item:nth-child(2) img, .offer-item:nth-child(2) .ph { aspect-ratio:4/3; }
 .offer-item { align-self:start; }
 
 .world-intro { scroll-margin-top:4.5rem; }
