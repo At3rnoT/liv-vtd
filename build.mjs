@@ -264,7 +264,7 @@ ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}<
 <p class="note"><a class="link" href="https://tally.so/r/${tallyId}" target="_blank" rel="noopener">${t.open_form} ↗</a></p><script async src="https://tally.so/widgets/embed.js"></script>` : '';
   render(lang, 'contact/', { title: t.contact, image: contact.image, body: (c) => `
 <section class="split contact"><div class="split-photo">${pic(c.root, contact.image, '', '(max-width: 800px) 100vw, 50vw')}</div>
-<div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${paras(L(contact, 'text'))}
+<div class="split-text"><h1>${esc(L(contact, 'title'))}</h1>${tallyId ? '' : paras(L(contact, 'text'))}
 ${tallyBlock}${tallyId ? '' : `<form id="contact-form" data-key="${esc(S.web3forms_key)}" data-email="${esc(S.email)}" data-sending="${t.sending}" data-error="${esc(t.error)}" data-success="${esc(L(contact, 'success'))}">
   <label>${t.name}<input name="name" required autocomplete="name"></label>
   <label>${t.email}<input name="email" type="email" required autocomplete="email"></label>
