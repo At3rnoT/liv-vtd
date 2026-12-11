@@ -114,6 +114,7 @@ h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
 
 /* recommendations carousel: centre card with neighbours on both sides */
 .words { padding:clamp(3.5rem, 8vw, 7rem) 0; overflow:hidden; }
+.words > h2, .words > .sub { padding:0 var(--pad); }
 .carousel { --w:min(44rem, 76vw); --gap:clamp(1rem, 3vw, 2.2rem); position:relative; padding:.5rem 0; outline:0; }
 .track { display:grid; gap:1.5rem; padding:0 var(--pad); }
 .slide { margin:0; padding:clamp(1.4rem, 3.5vw, 2.4rem); border:1px solid var(--line); background:var(--ink-2); display:flex; flex-direction:column; gap:1.1rem; }
@@ -129,8 +130,8 @@ h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
 .who b { font:400 1.5rem/1.1 var(--serif); }
 .who span { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
 .avatar { width:4.2rem; height:4.2rem; flex:none; object-fit:cover; border-radius:50%; min-height:0; }
-.slide blockquote { margin:0; font:italic 1.25rem/1.5 var(--serif); }
-.slide blockquote.long { font-size:1.1rem; line-height:1.55; }
+.slide blockquote { margin:0; font:400 1.12rem/1.7 var(--sans); }
+.slide blockquote.long { font-size:1.02rem; line-height:1.65; }
 .slide blockquote p { margin:0 0 .9rem; color:var(--cream); } .slide blockquote p:last-child { margin:0; }
 .arrows { display:flex; justify-content:center; align-items:center; gap:1.2rem; margin-top:1.8rem; }
 .arrows button { background:none; border:1px solid var(--line); color:var(--cream); width:3rem; height:3rem; border-radius:50%; font:300 1.5rem/1 var(--sans); cursor:pointer; transition:.25s; }
@@ -186,7 +187,7 @@ footer .small { font-size:.7rem; color:var(--muted); margin-top:2.5rem; }
   .certs figure { display:flex; flex-direction:column; align-items:center; }
   .certs a, .certs figcaption .kicker { align-self:center; }
   .tile { width:5.2rem; padding:.9rem; } .tile-name { font-size:1.05rem; }
-  .slide blockquote { font-size:1.02rem; } .slide blockquote.long { font-size:.95rem; line-height:1.5; } .carousel { --w:78vw; }
+  .slide blockquote { font-size:.98rem; } .slide blockquote.long { font-size:.92rem; line-height:1.6; } .carousel { --w:78vw; }
   .who { align-items:flex-start; } .who span { font-size:.6rem; }
   .burger { display:block; }
   .top nav { display:none; position:absolute; inset:100% 0 auto; flex-direction:column; align-items:center; gap:1.2rem; padding:1.5rem 0 2rem; background:var(--ink); }
@@ -221,13 +222,14 @@ img.lq { background-size:cover; background-position:center; }
   .hero-text > :nth-child(6) { animation-delay:.6s; }
 }
 @media (hover:hover) {
-  .logos img { filter:grayscale(1); opacity:.8; transition:filter .4s, opacity .4s; }
-  .logos li:hover img { filter:none; opacity:1; }
 }
 .viewer .c { position:absolute; top:1.1rem; left:1.3rem; font-size:.7rem; letter-spacing:.2em; color:var(--muted); }
 
 .js .hero-photo img.lq.ld { animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
 .services { padding:clamp(3.5rem, 8vw, 7rem) var(--pad); }
+.world-intro { text-align:center; max-width:46rem; margin:0 auto clamp(2rem, 6vh, 4rem); }
+.world-intro h2 { font-size:clamp(3rem, 9vw, 6.5rem); line-height:.95; margin-bottom:1.2rem; }
+.world-intro p { color:var(--muted); font-size:1rem; line-height:1.8; margin:0 auto; max-width:38rem; }
 .offer { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(1rem, 2vw, 1.8rem); max-width:78rem; margin:0 auto 3rem; }
 .offer-item { text-decoration:none; display:flex; flex-direction:column; }
 .offer-item img, .offer-item .ph { width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .8s, opacity .8s; }
@@ -285,11 +287,16 @@ html:has(body.home), html:has(body.snap) { scroll-snap-type:y mandatory; }
   .edu .certs figcaption b { font-size:1.05rem; margin-top:1rem; }
   .home .partners .logos { max-width:94rem; }
   .home .carousel { --w:min(52rem, 64vw); }
-  .home .slide blockquote { font-size:clamp(.9rem, 2.2vh, 1.12rem); }
-  .home .slide blockquote.long { font-size:clamp(.82rem, 2vh, 1rem); line-height:1.5; }
+  .home .slide blockquote { font-size:clamp(.88rem, 2.2vh, 1.15rem); line-height:1.6; }
+  .home .slide blockquote.long { font-size:clamp(.8rem, 1.95vh, 1.02rem); line-height:1.55; }
   .home .taupe .grid a { flex:var(--r) 1 calc(var(--r) * 27vh); }
   .home .offer.n3, .home .offer { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1rem; max-width:86rem; margin-bottom:1.8rem; }
   .home .offer-text b { font-size:1.2rem; } .home .offer-text span { font-size:.76rem; line-height:1.6; }
+  .home .offer-item img, .home .offer-item .ph { aspect-ratio:auto; height:clamp(6.5rem, 20vh, 17rem); object-position:50% 20%; }
+  .home .world-intro { margin-bottom:clamp(1rem, 3vh, 2.4rem); }
+  .home .world-intro h2 { font-size:clamp(2.6rem, min(7.5vw, 9.5vh), 6rem); margin-bottom:.6rem; }
+  .home .world-intro p { font-size:clamp(.9rem, 2.2vh, 1.05rem); line-height:1.7; }
+  .home .areas { margin-bottom:1.4rem; }
   .home .band .card { flex:0 0 auto; height:min(58vh, 32rem); aspect-ratio:2/3; }
   .home .invite { min-height:calc(100svh - 12rem); }
   .home footer { min-height:12rem; padding:2.5rem var(--pad) 1.5rem; display:flex; flex-direction:column; justify-content:center; }
@@ -303,7 +310,6 @@ html:has(body.home), html:has(body.snap) { scroll-snap-type:y mandatory; }
   .home .carousel { --w:min(58rem, 72vw); }
   .home .slide { padding:1.5rem 1.8rem; gap:.9rem; }
   .home .slide blockquote p { margin-bottom:.65rem; }
-  .home .slide blockquote.long { font-size:clamp(.8rem, 1.9vh, .98rem); }
   .home .arrows { margin-top:1.2rem; }
   .home .taupe .grid a { flex:var(--r) 1 calc(var(--r) * 24vh); }
   .hero-text .greet { font-size:clamp(2.4rem, min(4.6vw, 7vh), 4.2rem); margin-bottom:1.2rem; }
@@ -312,7 +318,7 @@ html:has(body.home), html:has(body.snap) { scroll-snap-type:y mandatory; }
   .hero-text { padding-top:clamp(5.5rem, 12vh, 9rem); padding-bottom:clamp(2rem, 6vh, 5rem); }
 }
 @media (min-width:1100px) and (max-height:780px) { .hero-text { padding-top:6.5rem; padding-bottom:3rem; } }
-@media (min-width:1100px) and (max-height:760px) { .home .slide blockquote.long { font-size:.76rem; } .home .slide blockquote { font-size:.84rem; } .home .words { padding-top:4.5rem; } }
+@media (min-width:1100px) and (max-height:760px) { .home .offer-text { padding-top:.8rem; gap:.3rem; } .home .offer-text b { font-size:1.05rem; } .home .offer-text span { font-size:.72rem; line-height:1.45; } .home .world.services { padding-top:4.5rem; } .home .offer { margin-bottom:1.2rem; } .home .slide blockquote.long { font-size:.8rem; } .home .slide blockquote { font-size:.86rem; } .home .words { padding-top:4.5rem; } }
 @media (min-width:1100px) and (min-height:620px) {
   .edu-cols { align-items:start; }
   .home .taupe .grid { justify-content:center; }

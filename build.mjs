@@ -167,7 +167,7 @@ const quotes = ({ L, root, t }) => !reviews.items?.length ? '' : `<section class
     <div class="track" tabindex="0">${reviews.items.map(r => `<figure class="slide">
       <div class="who">${r.photo ? pic(root, r.photo, r.name, '80px', 'avatar') : ''}<figcaption><b>${esc(r.name)}</b>${L(r, 'role') ? `<span>${esc(L(r, 'role'))}</span>` : ''}</figcaption></div>
       <blockquote${String(L(r, 'quote')).length > 450 ? ' class="long"' : ''}>${paras(L(r, 'quote'))}</blockquote>${safeUrl(r.link) ? `<a class="link" href="${safeUrl(r.link)}" target="_blank" rel="noopener">${t.li_one} ↗</a>` : ''}</figure>`).join('')}</div>
-  </div>${safeUrl(S.linkedin) ? `<p class="center all-li"><a class="link" href="${safeUrl(S.linkedin)}" target="_blank" rel="noopener">${t.li_all} ↗</a></p>` : ''}</section>`;
+  </div></section>`;
 const educationBlock = ({ L, root, t }) => !(education.schools?.length || education.certificates?.length) ? '' : `<section class="edu" id="education">
   <h2 class="center">${esc(L(education, 'title'))}</h2>${L(education, 'intro') ? `<p class="center sub">${esc(L(education, 'intro'))}</p>` : ''}
   <div class="edu-cols">
@@ -184,8 +184,9 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
   <h2 class="center">${esc(L(partners, 'title'))}</h2>${L(partners, 'intro') ? `<p class="center sub">${esc(L(partners, 'intro'))}</p>` : ''}
   <ul class="logos">${partners.items.map(x => { const inner = pic(root, x.logo, x.name, '200px'); const u = safeUrl(x.link);
     return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
-const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services" id="services">
-  <h2 class="center">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
+const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services world" id="services">
+  ${L(home, 'world_title') ? `<div class="world-intro"><h2>${esc(L(home, 'world_title'))}</h2>${paras(L(home, 'world_text'))}</div>` : ''}
+  <h2 class="center areas">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
   <div class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
@@ -215,13 +216,7 @@ function pages(lang) {
 ${educationBlock(c)}
 ${partnersBlock(c)}
 ${quotes(c)}
-${creativeBlock(c)}
 ${servicesBlock(c)}
-${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries.slice(0, 3), 'portfolio', galleryKicker)}<p class="center"><a class="link" href="${c.href('portfolio/')}">${t.all} →</a></p></section>` : ''}
-<section class="split reverse">
-  <div class="split-photo">${pic(c.root, home.statement_image, '', '(max-width: 800px) 100vw, 50vw')}</div>
-  <div class="split-text"><h2 class="statement">${esc(L(home, 'statement_title'))}</h2>${paras(L(home, 'statement_text'))}</div>
-</section>
 ${posts.length && S.show_blog !== false ? `<section class="band"><h2 class="center">${t.stories}</h2>${cards(c, posts.slice(0, 3), 'blog', postKicker)}</section>` : ''}
 ${invitation(c)}` });
 
@@ -284,11 +279,11 @@ fs.mkdirSync(path.join(DIST, 'img'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
-const wanted = new Set([home.hero_image, home.intro_image, home.statement_image, home.cta_image, about.photo, contact.image,
+const wanted = new Set([home.hero_image, home.intro_image, home.cta_image, about.photo, contact.image,
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.home_photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).map(x => x.photo)]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).map(x => x.photo)]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);

@@ -1,8 +1,8 @@
 {
-  "title_sk": "Spolupráce a skúsenosti",
-  "title_en": "Collaborations & experience",
-  "intro_sk": "Firmy a inštitúcie, s ktorými som pracovala alebo spolupracovala.",
-  "intro_en": "Companies and institutions I have worked or collaborated with.",
+  "title_sk": "S kým som spolupracovala",
+  "title_en": "Who I've worked with",
+  "intro_sk": "",
+  "intro_en": "",
   "items": [
     {
       "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie SR",
@@ -27,6 +27,11 @@
     {
       "name": "MATERNA Information & Communications",
       "logo": "/media/logos/materna.png",
+      "link": ""
+    },
+    {
+      "name": "NEXTECH",
+      "logo": "/media/logos/nextech.png",
       "link": ""
     }
   ]

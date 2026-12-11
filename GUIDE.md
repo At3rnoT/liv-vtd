@@ -29,14 +29,14 @@ Always press **Save** when done. The live website updates by itself in a few min
 | Add a recommendation to the carousel | Recommendations (carousel) → **Add** an item: name, job title, text, small photo |
 | Add a certificate or school | Education & certificates → add to **Schools** (logo) or **Certificates** (photo/scan, click-to-enlarge) |
 | Add a company logo | Companies & institutions → **Logos** → add name + logo (optional link) |
-| Change the creative photo selection | Creative selection → **Photos** (Creative page) and **Photos shown on the home page** |
+| Change the creative photo selection | Creative selection → **Photos** (Creative page) |
 | Add illustrations / design work | Creative selection → **Illustrations and design** |
-| Change what I do (service cards) | What I do (services) |
+| Change the areas of my work (cards) | What I do (services) |
 | Visitor counter (no cookies) | Site settings → Cloudflare Web Analytics token (free at cloudflare.com) |
 | Add a LinkedIn link under a recommendation | Recommendations → open one → **Link** |
 | Change the portrait on the home page | Home page → **Main portrait photo** |
 | Change questions | FAQ |
-| Change texts or photos on pages | Home page (texts) / About page / Contact page |
+| Change texts or photos on pages | Home page (introduction, large heading "The world through my eyes") / About page / Contact page |
 | Change e-mail, Instagram, menu | Site settings |
 
 **Photo tips**

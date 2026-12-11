@@ -1,8 +1,8 @@
 {
-  "title_sk": "Odporúčania",
-  "title_en": "Recommendations",
-  "intro_sk": "Slová kolegov a mentorov z LinkedInu.",
-  "intro_en": "Words from colleagues and mentors on LinkedIn.",
+  "title_sk": "Od ľudí, s ktorými som tvorila",
+  "title_en": "From the people I've created with",
+  "intro_sk": "",
+  "intro_en": "",
   "items": [
     {
       "name": "Anton Marcinčin",
@@ -14,7 +14,7 @@
     },
     {
       "name": "Marek Galány",
-      "role_sk": "Personal banker",
+      "role_sk": "Osobný bankár",
       "role_en": "Personal banker",
       "photo": "/media/people/marek-galany.jpg",
       "quote_sk": "Mal som tú česť spolupracovať s Líviou ako jej mentor a počas celej spolupráce na mňa robila dojem svojou kreativitou, zodpovednosťou a schopnosťou pracovať v tíme. Lívia neustále preukazovala výnimočnú kreativitu a často prichádzala s originálnymi a inovatívnymi riešeniami. Jej schopnosť myslieť nad rámec zaužívaných postupov mala významný prínos pre každý projekt, na ktorom sa podieľala.\n\nLívia je zároveň veľmi zodpovedná a svoju prácu berie vážne. Ku každej úlohe pristupuje dôsledne a dbá na dodržiavanie termínov bez kompromisov v kvalite. Jej silný zmysel pre zodpovednosť a dôraz na detail z nej robia prínos pre akékoľvek pracovné prostredie.\n\nOkrem toho má Lívia výborné schopnosti tímovej spolupráce. Prirodzene spolupracuje s členmi tímu, oceňuje spätnú väzbu a podporuje prostredie otvorenej komunikácie. Jej ochota počúvať, zdieľať a prispôsobovať svoje nápady v rámci tímu z nej robí skutočnú tímovú hráčku.\n\nLíviu zo srdca odporúčam na akúkoľvek pozíciu, ktorá si vyžaduje kreativitu, zodpovednosť a tímovú spoluprácu. Som presvedčený/á, že bude aj naďalej dosahovať vynikajúce výsledky a prinášať veľkú hodnotu každému tímu či projektu, ktorého bude súčasťou.",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Barbora Rakyta-Komendak",
-      "role_sk": "HR and Talent Acquisition Professional",
+      "role_sk": "Špecialistka na ľudské zdroje a získavanie talentov",
       "role_en": "HR and Talent Acquisition Professional",
       "photo": "/media/people/barbora-rakyta-komendak.jpg",
       "quote_sk": "Mala som príležitosť spolupracovať s Líviou viac ako šesť mesiacov. Pomáhala našej spoločnosti s marketingom, sociálnymi sieťami a internou komunikáciou. Lívia pracuje systematicky, je kreatívna a vďaka nej získala komunikácia našej spoločnosti jednotnú podobu. Je inteligentná a ambiciózna osobnosť s veľkým potenciálom.",
