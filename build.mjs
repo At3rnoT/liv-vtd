@@ -40,13 +40,13 @@ const posts = folder('content/blog').filter(p => p.published === true)
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 const UI = {
-  sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
+  sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', area_soon: 'Ukážky práce tu čoskoro pribudnú.', back_home: 'Späť na domov', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
     read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Tvoje meno / názov značky', email: 'Tvoj e-mail', place: 'Predmet spolupráce', message: 'Povedz mi viac o svojej predstave',
     send: 'Odoslať správu', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', open_form: 'Otvoriť formulár v novom okne', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
-  en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
+  en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', area_soon: 'Samples of my work will be added here soon.', back_home: 'Back to home', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
     read: 'Read', soon: 'The first stories are coming soon.', name: 'Your name / brand name', email: 'Your e-mail', place: 'Subject of collaboration', message: 'Tell me more about your idea',
     send: 'Send message', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
@@ -95,7 +95,7 @@ function render(lang, route, { title, description, image, body, cls = '' }) {
   const base = String(S.site_url || '').replace(/\/$/, '');
   const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${route}`;
   const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
-  const nav = [['', t.home], ...(S.show_creative ? [['creative/', t.creative]] : []), ['contact/', t.contact]];
+  const nav = [['', t.home], ['#areas', t.creative], ['contact/', t.contact]];
   const current = (r) => r === route || (r && route.startsWith(r)) ? ' aria-current="page"' : '';
   const ctx = { lang, t, root, href, L };
   const og = images.get(image || home.hero_image);
@@ -129,7 +129,7 @@ ${/^[a-z0-9]+$/i.test(S.cf_analytics_token || '') ? `<script defer src="https://
 <header class="top">
   <a class="logo" href="${href('')}">${esc(S.site_name)}</a>
   <button class="burger" aria-expanded="false" aria-controls="nav">${t.menu}</button>
-  <nav id="nav">${nav.map(([r, n]) => `<a href="${href(r)}"${current(r)}>${n}</a>`).join('')}<a class="lang" href="${href(route, other)}" hreflang="${other}">${other.toUpperCase()}</a></nav>
+  <nav id="nav">${nav.map(([r, n]) => `<a href="${r[0] === '#' ? href('') + r : href(r)}"${current(r)}>${n}</a>`).join('')}<a class="lang" href="${href(route, other)}" hreflang="${other}">${other.toUpperCase()}</a></nav>
 </header>
 <main id="main">${body(ctx)}</main>
 <footer>
@@ -185,8 +185,7 @@ const partnersBlock = ({ L, root }) => !partners.items?.length ? '' : `<section 
     return `<li title="${esc(x.name)}">${u ? `<a href="${u}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`; }).join('')}</ul></section>`;
 const servicesBlock = ({ L, root, href, t }) => !services.items?.length ? '' : `<section class="services world" id="services">
   ${L(home, 'world_title') ? `<div class="world-intro"><h2>${esc(L(home, 'world_title'))}</h2>${paras(L(home, 'world_text'))}</div>` : ''}
-  <h2 class="center areas">${esc(L(services, 'title'))}</h2>${L(services, 'intro') ? `<p class="center sub">${esc(L(services, 'intro'))}</p>` : ''}
-  <div class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href('contact/')}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
+  <div id="areas" class="offer n${services.items.length % 3 === 0 ? 3 : 4}">${services.items.map(x => `<a class="offer-item" href="${href(`areas/${slugify(x.title_sk)}/`)}">${pic(root, x.photo, L(x, 'title'), '(max-width: 700px) 80vw, 22vw')}<span class="offer-text"><b>${esc(L(x, 'title'))}</b><span>${esc(L(x, 'text'))}</span></span></a>`).join('')}</div>
   ${L(services, 'outro') ? `<p class="center outro">${esc(L(services, 'outro'))}</p>` : ''}
   <p class="center"><a class="button" href="${href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p></section>`;
 const creativeBlock = (c, { full = false } = {}) => {
@@ -230,6 +229,14 @@ ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>$
 <section class="wide slides">${grid(c, creative.project_slides, L(creative, 'project_title'))}</section>
 ${creative.design?.length ? `<section class="design">${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
 <p class="center back"><a class="link" href="${c.href('creative/')}">← ${t.back}</a></p>${invitation(c)}` });
+
+  for (const x of services.items || []) {
+    render(lang, `areas/${slugify(x.title_sk)}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
+${heading(L(x, 'title'), L(x, 'text'))}
+${x.photos?.length ? `<section class="wide">${grid(c, x.photos, L(x, 'title'))}</section>` : `<p class="center">${t.area_soon}</p>`}
+<p class="center"><a class="button" href="${c.href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p>
+<p class="center back"><a class="link" href="${c.href('')}#areas">← ${t.back_home}</a></p>` });
+  }
 
   render(lang, 'portfolio/', { title: t.portfolio, body: (c) => `${heading(L(portfolio, 'title'), L(portfolio, 'subtitle'))}
 <section class="band">${cards(c, galleries, 'portfolio', galleryKicker)}</section>${invitation(c)}` });
@@ -287,7 +294,7 @@ const wanted = new Set([home.hero_image, home.intro_image, home.cta_image, about
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).map(x => x.photo)]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...(services.items || []).flatMap(x => [x.photo, ...(x.photos || [])])]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);

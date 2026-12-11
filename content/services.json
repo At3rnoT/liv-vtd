@@ -7,39 +7,40 @@
   "button_en": "♡ Let's create together ♡",
   "items": [
     {
-      "title_sk": "Portréty",
-      "title_en": "Portraits",
-      "text_sk": "Prirodzené portréty pre ľudí, ktorí nie sú modelmi. Bez pózovania, s priestorom na emócie.",
-      "text_en": "Natural portraits for people who aren't models. No posing, with room for emotion.",
-      "photo": "/media/creative/portret-01.jpg"
+      "title_sk": "Fotografie",
+      "title_en": "Photography",
+      "text_sk": "Portréty, zvieratá, eventy a dokument – prirodzené zábery bez pózovania, s priestorom na emócie.",
+      "text_en": "Portraits, animals, events and documentary – natural shots without posing, with room for emotion.",
+      "photo": "/media/creative/portret-01.jpg",
+      "photos": [
+        "/media/creative/portret-01.jpg",
+        "/media/creative/macka-03.jpg",
+        "/media/selected-03.jpg"
+      ]
     },
     {
-      "title_sk": "Zvieratá",
-      "title_en": "Animals",
-      "text_sk": "Psy, mačky aj kone – samé alebo s ľuďmi, ktorí ich majú radi.",
-      "text_en": "Dogs, cats and horses – on their own or with the people who love them.",
-      "photo": "/media/creative/macka-03.jpg"
-    },
-    {
-      "title_sk": "Eventy a dokument",
-      "title_en": "Events & documentary",
-      "text_sk": "Podujatia a príbehy zo života zachytené tak, ako sa naozaj odohrali.",
-      "text_en": "Events and real-life stories captured the way they really happened.",
-      "photo": "/media/selected-03.jpg"
+      "title_sk": "Tvorba obsahu",
+      "title_en": "Content creation",
+      "text_sk": "Obsah pre sociálne siete a značky – od nápadu cez fotenie až po hotový príspevok.",
+      "text_en": "Content for social media and brands – from the idea through the shoot to the finished post.",
+      "photo": "",
+      "photos": []
     },
     {
       "title_sk": "Marketing a komunikácia",
       "title_en": "Marketing & communication",
       "text_sk": "Marketing, sociálne siete a interná komunikácia s jednotnou vizuálnou podobou.",
       "text_en": "Marketing, social media and internal communication with a consistent visual identity.",
-      "photo": "/media/iwoc/plagat-panda.jpg"
+      "photo": "/media/iwoc/plagat-panda.jpg",
+      "photos": []
     },
     {
-      "title_sk": "Ilustrácia a dizajn",
-      "title_en": "Illustration & design",
+      "title_sk": "Grafika a dizajn",
+      "title_en": "Graphics & design",
       "text_sk": "Ilustrácie, plagáty a produktový dizajn – od zvieracích postavičiek po čiapky a tričká.",
       "text_en": "Illustrations, posters and product design – from animal characters to caps and T-shirts.",
-      "photo": "/media/iwoc/ciapky.jpg"
+      "photo": "/media/iwoc/ciapky.jpg",
+      "photos": []
     }
   ]
 }
