@@ -1,12 +1,10 @@
 {
   "title_sk": "Oblasti mojej tvorby",
   "title_en": "Areas of my work",
-  "intro_sk": "",
-  "intro_en": "",
   "outro_sk": "Či už prichádzaš s konkrétnou predstavou, alebo len s prvotným nápadom, som otvorená novým spoluprácam.",
   "outro_en": "Whether you come with a specific idea or just an initial spark, I'm open to new collaborations.",
-  "button_sk": "Poďme spolu tvoriť ♡",
-  "button_en": "Let's create together ♡",
+  "button_sk": "♡ Poďme spolu tvoriť ♡",
+  "button_en": "♡ Let's create together ♡",
   "items": [
     {
       "title_sk": "Portréty",
@@ -28,13 +26,6 @@
       "text_sk": "Podujatia a príbehy zo života zachytené tak, ako sa naozaj odohrali.",
       "text_en": "Events and real-life stories captured the way they really happened.",
       "photo": "/media/selected-03.jpg"
-    },
-    {
-      "title_sk": "Sociálne siete a obsah",
-      "title_en": "Social media & content",
-      "text_sk": "Plánovanie, tvorba a správa obsahu – od nápadu cez fotku a text až po zverejnenie.",
-      "text_en": "Planning, creating and managing content – from the idea through photo and copy to publishing.",
-      "photo": "/media/creative/fitness-04.jpg"
     },
     {
       "title_sk": "Marketing a komunikácia",
