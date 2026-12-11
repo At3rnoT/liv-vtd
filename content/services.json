@@ -7,40 +7,48 @@
   "button_en": "♡ Let's create together ♡",
   "items": [
     {
-      "title_sk": "Fotografie",
-      "title_en": "Photography",
-      "text_sk": "Portréty, zvieratá, eventy a dokument – prirodzené zábery bez pózovania, s priestorom na emócie.",
-      "text_en": "Portraits, animals, events and documentary – natural shots without posing, with room for emotion.",
-      "photo": "/media/creative/portret-01.jpg",
+      "title_sk": "Portréty",
+      "title_en": "Portraits",
+      "text_sk": "Prirodzené portréty pre ľudí, ktorí nie sú modelmi. Bez pózovania, s priestorom na emócie.",
+      "text_en": "Natural portraits for people who aren't models. No posing, with room for emotion.",
+      "photo": "/media/creative/portret-sofa.png",
       "photos": [
-        "/media/creative/portret-01.jpg",
-        "/media/creative/macka-03.jpg",
+        "/media/creative/portret-sofa.png",
+        "/media/creative/portret-01.jpg"
+      ]
+    },
+    {
+      "title_sk": "Zvieratá",
+      "title_en": "Animals",
+      "text_sk": "Psy, mačky aj kone – samé alebo s ľuďmi, ktorí ich majú radi.",
+      "text_en": "Dogs, cats and horses – on their own or with the people who love them.",
+      "photo": "/media/creative/macka-03.jpg",
+      "photos": [
+        "/media/creative/macka-03.jpg"
+      ]
+    },
+    {
+      "title_sk": "Vizuálne príbehy",
+      "title_en": "Visual stories",
+      "text_sk": "Atmosféra miest a momentov zachytená v obraze tak, ako ju vnímam ja.",
+      "text_en": "The atmosphere of places and moments captured the way I see them.",
+      "photo": "/media/creative/vizualne-pribehy.jpg",
+      "photos": [
+        "/media/creative/vizualne-pribehy.jpg",
         "/media/selected-03.jpg"
       ]
     },
     {
-      "title_sk": "Tvorba obsahu",
-      "title_en": "Content creation",
-      "text_sk": "Obsah pre sociálne siete a značky – od nápadu cez fotenie až po hotový príspevok.",
-      "text_en": "Content for social media and brands – from the idea through the shoot to the finished post.",
-      "photo": "",
-      "photos": []
-    },
-    {
-      "title_sk": "Marketing a komunikácia",
-      "title_en": "Marketing & communication",
-      "text_sk": "Marketing, sociálne siete a interná komunikácia s jednotnou vizuálnou podobou.",
-      "text_en": "Marketing, social media and internal communication with a consistent visual identity.",
-      "photo": "/media/iwoc/plagat-panda.jpg",
-      "photos": []
-    },
-    {
-      "title_sk": "Grafika a dizajn",
-      "title_en": "Graphics & design",
-      "text_sk": "Ilustrácie, plagáty a produktový dizajn – od zvieracích postavičiek po čiapky a tričká.",
-      "text_en": "Illustrations, posters and product design – from animal characters to caps and T-shirts.",
-      "photo": "/media/iwoc/ciapky.jpg",
-      "photos": []
+      "title_sk": "Autorský projekt",
+      "title_en": "Personal project",
+      "text_sk": "Moje vlastné projekty – od ilustrácie a dizajnu až po hotový produkt.",
+      "text_en": "My own projects – from illustration and design to a finished product.",
+      "photo": "/media/creative/autorsky-projekt.jpg",
+      "photos": [
+        "/media/creative/autorsky-projekt.jpg",
+        "/media/iwoc/ciapky.jpg",
+        "/media/iwoc/plagat-panda.jpg"
+      ]
     }
   ]
 }

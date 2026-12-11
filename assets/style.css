@@ -12,7 +12,7 @@
 html { scroll-behavior:smooth; }
 .js main > section:not(.hero-id) { transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
 .js main > section.reveal:not(.in) { opacity:0; transform:translateY(2rem); }
-@media (min-width:861px) { .home .edu, .home .words, .home .taupe, .home .band { min-height:100svh; display:flex; flex-direction:column; justify-content:center; } }
+
 body { margin:0; background:var(--ink); color:var(--cream); font:300 .93rem/1.85 var(--sans); overflow-x:hidden; }
 img { display:block; max-width:100%; height:auto; }
 a { color:inherit; }
@@ -55,7 +55,7 @@ h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
 .split-text .link { display:inline-block; margin-top:1rem; }
 .statement { font-size:clamp(2rem, 3.8vw, 3.2rem); }
 
-.band { padding:clamp(3.5rem, 8vw, 7rem) var(--pad); background:var(--ink-2); }
+.band { padding:clamp(3.5rem, 8vw, 7rem) var(--pad); background:var(--ink); }
 .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(1rem, 2.5vw, 2.5rem); margin-bottom:2rem; }
 .card { position:relative; flex:0 1 23rem; aspect-ratio:2/3; overflow:hidden; text-decoration:none; background:#000; }
 .card > img, .card > .ph { width:100%; height:100%; object-fit:cover; transition:transform .8s, opacity .8s; }
@@ -65,7 +65,7 @@ h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
 .card .kicker { color:var(--cream); font-size:.6rem; }
 .more { font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; opacity:.8; }
 
-.taupe { background:var(--taupe); padding:clamp(3.5rem, 8vw, 7rem) var(--pad); }
+.taupe { background:var(--ink); padding:clamp(3.5rem, 8vw, 7rem) var(--pad); }
 .wide { padding:2rem var(--pad) clamp(3rem, 7vw, 6rem); }
 .grid { display:flex; flex-wrap:wrap; gap:.8rem; }
 .grid::after { content:''; flex-grow:1000000; }
@@ -87,7 +87,7 @@ h2 { font-size:clamp(2rem, 4vw, 3.4rem); }
 
 /* education, certificates, logos */
 .edu, .partners, .design { padding:clamp(3.5rem, 8vw, 7rem) var(--pad); }
-.edu { background:var(--ink-2); }
+.edu { background:var(--ink); }
 .tiles { display:flex; flex-direction:column; align-items:flex-start; gap:1.6rem; width:fit-content; max-width:100%; margin:0 auto 3rem; }
 .tile-wrap { display:grid; grid-template-columns:auto minmax(0, 1fr); grid-template-rows:1fr auto auto 1fr; column-gap:1.4rem; align-items:center; text-align:left; }
 .tile { grid-row:1 / -1; width:6.6rem; aspect-ratio:1; display:grid; place-items:center; background:#fff; border-radius:50%; padding:1.1rem; overflow:hidden; }
@@ -237,7 +237,7 @@ img.lq { background-size:cover; background-position:center; }
 .world-intro p { color:var(--muted); font-size:1rem; line-height:1.8; margin:0 auto; max-width:38rem; }
 .offer { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(1rem, 2vw, 1.8rem); max-width:78rem; margin:0 auto 3rem; }
 .offer-item { text-decoration:none; display:flex; flex-direction:column; }
-.offer-item img, .offer-item .ph { width:100%; aspect-ratio:4/5; object-fit:contain; object-position:50% 50%; background:#241f1d; transition:transform .8s, opacity .8s; }
+.offer-item img, .offer-item .ph { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 50%; background:none; transition:transform .8s, opacity .8s; }
 .offer-item { overflow:hidden; }
 .offer-item:hover img { transform:scale(1.03); opacity:.9; }
 .offer-text { display:grid; gap:.5rem; padding:1.2rem .2rem 0; }
@@ -246,7 +246,7 @@ img.lq { background-size:cover; background-position:center; }
 .all-li { margin-top:1.6rem; } .slide > .link { margin-top:auto; padding-top:.5rem; font-size:.62rem; }
 .back { padding:1rem var(--pad) 4rem; margin:0; } .design .center + .grid, .design .grid { margin-top:1.5rem; }
 @media (max-width:860px) { .offer { grid-template-columns:repeat(2, minmax(0, 1fr)); } .offer-text b { font-size:1.3rem; } }
-@media (min-width:861px) { .home .services { min-height:100svh; display:flex; flex-direction:column; justify-content:center; } }
+
 
 /* accessibility */
 .skip { position:fixed; left:1rem; top:-4rem; z-index:50; background:var(--cream); color:var(--ink); padding:.7rem 1.1rem; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; transition:top .2s; }
@@ -279,7 +279,7 @@ img.lq { background-size:cover; background-position:center; }
 /* home on a computer: every block is exactly one screen, nothing to scroll inside it */
 .edu-cols { display:grid; gap:3rem; }
 @media (min-width:1100px) and (min-height:620px) {
-  .home .edu, .home .words, .home .taupe, .home .services, .home .band { padding-top:5.5rem; padding-bottom:2rem; }
+  .home .edu, .home .words, .home .taupe, .home .services, .home .band { padding-top:3rem; padding-bottom:3rem; }
   .home .partners { padding-top:1.1rem; padding-bottom:1.1rem; }
   .home h2.center { font-size:clamp(1.9rem, 5.2vh, 3rem); margin-bottom:.7rem; }
   .home .sub { margin:0 auto 1.5rem; font-size:.85rem; }
@@ -294,10 +294,11 @@ img.lq { background-size:cover; background-position:center; }
   .home .slide blockquote { font-size:clamp(.88rem, 2.2vh, 1.15rem); line-height:1.6; }
   .home .slide blockquote.long { font-size:clamp(.8rem, 1.95vh, 1.02rem); line-height:1.55; }
   .home .taupe .grid a { flex:var(--r) 1 calc(var(--r) * 27vh); }
-  .home .offer.n4 { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .home .offer.n4 { --ih:min(32vh, 22rem); grid-template-columns:repeat(4, calc(var(--ih) * .8)); justify-content:center; align-items:start; gap:1.4rem; max-width:none; }
   .home .offer.n3, .home .offer { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:1rem; max-width:86rem; margin-bottom:1.8rem; }
   .home .offer-text b { font-size:1.2rem; } .home .offer-text span { font-size:.76rem; line-height:1.6; }
-  .home .offer-item img, .home .offer-item .ph { aspect-ratio:auto; height:clamp(6rem, 22vh, 18rem); object-position:50% 50%; }
+  .home .offer-item img, .home .offer-item .ph { aspect-ratio:4/5; height:auto; }
+  .home .offer-item:nth-child(2) img, .home .offer-item:nth-child(2) .ph { aspect-ratio:4/3; }
   .home .world-intro { margin-bottom:clamp(1rem, 3vh, 2.4rem); }
   .home .world-intro h2 { font-size:clamp(2.4rem, min(7.5vw, 8.8vh), 6rem); margin-bottom:.5rem; }
   .home .world-intro p { font-size:clamp(.9rem, 2.2vh, 1.05rem); line-height:1.7; }
@@ -334,3 +335,6 @@ img.lq { background-size:cover; background-position:center; }
 
 #areas { scroll-margin-top:6rem; }
 .offer-item img.lq { background-image:none !important; }
+
+.offer-item:nth-child(2) img, .offer-item:nth-child(2) .ph { aspect-ratio:4/3; }
+.offer-item { align-self:start; }
