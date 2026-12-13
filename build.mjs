@@ -198,8 +198,6 @@ const creativeBlock = (c, { full = false } = {}) => {
   ${grid(c, photos, L(creative, 'title'))}${full ? '' : `<p class="center"><a class="link" href="${c.href('creative/')}">${t.more_creative} →</a></p>`}</section>`;
 };
 const invitation = () => '';
-const invitationOld = ({ L, root, href, t }) => `<section class="invite">${pic(root, home.cta_image, '', '100vw', 'bg')}<div>
-  <h2>${esc(L(home, 'cta_title'))}</h2>${paras(L(home, 'cta_text'))}<a class="button" href="${href('contact/')}">${t.write}</a></div></section>`;
 const heading = (title, sub = '') => `<section class="page-head"><h1>${esc(title)}</h1>${sub ? paras(sub) : ''}</section>`;
 
 // ---------- pages ----------
@@ -293,7 +291,7 @@ fs.mkdirSync(path.join(DIST, 'img'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
-const wanted = new Set([home.hero_image, home.intro_image, home.cta_image, about.photo, contact.image,
+const wanted = new Set([home.hero_image, home.intro_image, about.photo, contact.image,
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
