@@ -9,7 +9,7 @@
       "name_en": "Comenius University Bratislava",
       "detail_sk": "Sociológia a sociálna antropológia",
       "detail_en": "Sociology and Social Anthropology",
-      "logo": "/media/education/fif-uk.jpg",
+      "logo": "/media/vzdelanie/fif-uk.jpg",
       "fill": true
     },
     {
@@ -17,7 +17,7 @@
       "name_en": "Coursera",
       "detail_sk": "Marketing, obsahová stratégia a sociálne médiá",
       "detail_en": "Marketing, content strategy and social media",
-      "logo": "/media/education/coursera.png",
+      "logo": "/media/vzdelanie/coursera.png",
       "fill": true
     },
     {
@@ -25,7 +25,7 @@
       "name_en": "Meta",
       "detail_sk": "Digitálna komunikácia a online reklama",
       "detail_en": "Digital communication and online advertising",
-      "logo": "/media/education/meta.png"
+      "logo": "/media/vzdelanie/meta.png"
     }
   ],
   "certificates": [
@@ -35,7 +35,7 @@
       "issuer_sk": "MUDr. Boris Bajer",
       "issuer_en": "MUDr. Boris Bajer",
       "year": "2023",
-      "image": "/media/education/cert-nutrition-expert.jpg"
+      "image": "/media/vzdelanie/cert-nutrition-expert.jpg"
     },
     {
       "title_sk": "Dosiahni naturálne maximum – tréning, výživa a suplementácia",
@@ -43,7 +43,7 @@
       "issuer_sk": "Institut Moderní Výživy",
       "issuer_en": "Institut Moderní Výživy",
       "year": "2024",
-      "image": "/media/education/cert-silovy-trening.jpg"
+      "image": "/media/vzdelanie/cert-silovy-trening.jpg"
     }
   ],
   "schools_title_sk": "Štúdium a kurzy",
