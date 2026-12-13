@@ -1,14 +1,18 @@
 {
-  "title_sk": "Portréty",
-  "title_en": "Portraits",
-  "text_sk": "01",
-  "text_en": "01",
+  "title_sk": "Elegancia s ľahkosťou",
+  "title_en": "Effortless Elegance",
+  "text_sk": "Spojenie elegancie a hravosti.",
+  "text_en": "A blend of elegance and playfulness.",
   "photo": "/media/creative/portret-sofa.png",
   "photos": [
-    "/media/creative/portret-sofa.png",
-    "/media/creative/portret-04.jpg"
+    "/media/creative/portret-02.jpg",
+    "/media/creative/portret-04.jpg",
+    "/media/creative/portret-05.jpg"
   ],
   "sections": [],
   "order": 1,
-  "published": true
+  "published": true,
+  "series": true,
+  "detail_text_sk": "",
+  "detail_text_en": ""
 }
