@@ -8,18 +8,18 @@
   "description_en": "A selection of my own photographs of animals, people and natural everyday moments.",
   "order": 2,
   "published": true,
-  "cover": "/media/selected-01.jpg",
+  "cover": "/media/autorska-fotografia/selected-01.jpg",
   "photos": [
-    "/media/selected-01.jpg",
-    "/media/selected-02.jpg",
-    "/media/selected-03.jpg",
-    "/media/selected-04.jpg",
-    "/media/selected-05.jpg",
-    "/media/selected-06.jpg",
-    "/media/selected-07.jpg",
-    "/media/selected-08.jpg",
-    "/media/selected-09.jpg",
-    "/media/selected-10.jpg",
-    "/media/selected-11.png"
+    "/media/autorska-fotografia/selected-01.jpg",
+    "/media/autorska-fotografia/selected-02.jpg",
+    "/media/autorska-fotografia/selected-03.jpg",
+    "/media/autorska-fotografia/selected-04.jpg",
+    "/media/autorska-fotografia/selected-05.jpg",
+    "/media/autorska-fotografia/selected-06.jpg",
+    "/media/autorska-fotografia/selected-07.jpg",
+    "/media/autorska-fotografia/selected-08.jpg",
+    "/media/autorska-fotografia/selected-09.jpg",
+    "/media/autorska-fotografia/selected-10.jpg",
+    "/media/autorska-fotografia/selected-11.png"
   ]
 }
