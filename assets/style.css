@@ -164,6 +164,7 @@ article.prose { padding-block:2rem 4rem; box-sizing:content-box; }
 
 .contact { min-height:100svh; } .contact .split-text { padding-top:8rem; width:100%; }
 .contact h1 { font-size:clamp(2.4rem, 4.5vw, 4rem); }
+html[lang="en"] .contact h1 { text-wrap:wrap; }
 form { display:grid; gap:1.3rem; margin-top:2rem; }
 label { display:grid; gap:.2rem; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; }
 input, textarea { width:100%; background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; color:var(--cream); font:300 1rem var(--sans); padding:.6rem 0; resize:vertical; }
