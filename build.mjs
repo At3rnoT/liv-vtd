@@ -35,20 +35,19 @@ const education = read('content/education.json');
 const partners = read('content/partners.json');
 const creative = read('content/creative.json');
 const services = read('content/services.json');
-const faq = read('content/faq.json');
 const galleries = folder('content/galleries').filter(g => g.published !== false)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
 const posts = folder('content/blog').filter(p => p.published === true)
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 const UI = {
-  sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', area_soon: 'Ukážky práce tu čoskoro pribudnú.', back_home: 'Späť na domov', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', faq: 'FAQ', contact: 'Kontakt', menu: 'Menu',
+  sk: { skip: 'Preskočiť na obsah', project: 'Pozrieť projekt', back: 'Späť na kreatívu', area_soon: 'Ukážky práce tu čoskoro pribudnú.', back_home: 'Späť na domov', li_all: 'Všetky odporúčania na LinkedIne', li_one: 'Na LinkedIne', home: 'Domov', portfolio: 'Portfólio', creative: 'Kreatíva', albums: 'Albumy', prev_r: 'Predchádzajúce odporúčanie', next_r: 'Ďalšie odporúčanie', more_creative: 'Celý kreatívny výber', cert: 'Certifikát',  about: 'O mne', blog: 'Blog', contact: 'Kontakt', menu: 'Menu',
     view: 'Pozrieť galériu', all: 'Celé portfólio', more: 'Viac o mne', write: 'Napíš mi', selected: 'Vybrané momenty', stories: 'Príbehy',
     read: 'Čítať', soon: 'Čoskoro pribudnú prvé príbehy.', name: 'Tvoje meno / názov značky', email: 'Tvoj e-mail', place: 'Predmet spolupráce', message: 'Povedz mi viac o svojej predstave',
     send: 'Odoslať správu', sending: 'Odosielam…', error: 'Správu sa nepodarilo odoslať. Napíš mi, prosím, e-mailom.',
     privacy: 'Údaje z formulára sa použijú len na odpoveď na tvoju správu a doručí ich služba Web3Forms.',
     mailapp: 'Tlačidlo otvorí tvoju e-mailovú aplikáciu.', open_form: 'Otvoriť formulár v novom okne', top: 'Späť hore', also: 'Ďalšie galérie', close: 'Zavrieť', prev: 'Predchádzajúca', next: 'Ďalšia', photo: 'fotografia', notfound: 'Stránka sa nenašla' },
-  en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', area_soon: 'Samples of my work will be added here soon.', back_home: 'Back to home', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact', menu: 'Menu',
+  en: { skip: 'Skip to content', project: 'View project', back: 'Back to creative', area_soon: 'Samples of my work will be added here soon.', back_home: 'Back to home', li_all: 'All recommendations on LinkedIn', li_one: 'On LinkedIn', home: 'Home', portfolio: 'Portfolio', creative: 'Creative', albums: 'Albums', prev_r: 'Previous recommendation', next_r: 'Next recommendation', more_creative: 'Full creative selection', cert: 'Certificate',  about: 'About', blog: 'Blog', contact: 'Contact', menu: 'Menu',
     view: 'View gallery', all: 'Full portfolio', more: 'More about me', write: 'Write to me', selected: 'Selected moments', stories: 'Stories',
     read: 'Read', soon: 'The first stories are coming soon.', name: 'Your name / brand name', email: 'Your e-mail', place: 'Subject of collaboration', message: 'Tell me more about your idea',
     send: 'Send message', sending: 'Sending…', error: 'The message could not be sent. Please write to me by e-mail.',
@@ -264,8 +263,6 @@ ${p.cover ? `<div class="cover">${pic(c.root, p.cover, L(p, 'title'), '100vw', '
 ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}</section>` : ''}${invitation(c)}` });
   }
 
-  render(lang, 'faq/', { title: t.faq, body: (c) => `${heading(L(faq, 'title'))}
-<section class="faq narrow">${(faq.items || []).map(i => `<details><summary>${esc(L(i, 'question'))}</summary>${paras(L(i, 'answer'))}</details>`).join('')}</section>${invitation(c)}` });
 
   const tallyId = (String((lang === 'en' ? S.tally_form_en || S.tally_form : S.tally_form) || '').trim().match(/^(?:https?:\/\/tally\.so\/(?:r|embed)\/)?([A-Za-z0-9_-]{3,24})(?:[?#/].*)?$/) || [])[1];
   const tallyBlock = tallyId ? `<div class="tally"><iframe data-tally-src="https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="460" frameborder="0" marginheight="0" marginwidth="0" title="${esc(L(contact, 'title'))}"></iframe></div>
