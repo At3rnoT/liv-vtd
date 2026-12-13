@@ -1,13 +1,31 @@
 {
-  "title_sk": "Vizuálne príbehy",
-  "title_en": "Visual stories",
-  "text_sk": "03",
-  "text_en": "03",
-  "photo": "/media/creative/vizualne-pribehy.jpg",
+  "title_sk": "Jesenné potulky",
+  "title_en": "Autumn Wanderings",
+  "text_sk": "Prirodzená krása zvierat v jesennej krajine",
+  "text_en": "The natural beauty of animals in an autumn landscape",
+  "series": true,
+  "photo": "/media/dscf3780.jpg",
   "photos": [
-    "/media/selected-03.jpg"
+    "/media/dscf3314.jpg",
+    "/media/dscf3417.jpg",
+    "/media/dscf3234.jpg",
+    "/media/dscf3379.jpg",
+    "/media/dscf3356.jpg",
+    "/media/dscf3780-duplicate.jpg",
+    "/media/dscf3642.jpg",
+    "/media/dscf3498.jpg",
+    "/media/dscf3538.jpg",
+    "/media/dscf3771.jpg",
+    "/media/dscf3533.jpg",
+    "/media/dscf3227-duplicate.jpg",
+    "/media/dscf3767.jpg",
+    "/media/dscf3524.jpg",
+    "/media/dscf3390.jpg",
+    "/media/dscf3258.jpg",
+    "/media/dscf3499.jpg",
+    "/media/dscf3242.jpg",
+    "/media/dscf3520.jpg"
   ],
-  "sections": [],
   "order": 3,
   "published": true
 }
