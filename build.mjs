@@ -269,7 +269,7 @@ ${p.photos?.length ? `<section class="wide">${grid(c, p.photos, L(p, 'title'))}<
   render(lang, 'faq/', { title: t.faq, body: (c) => `${heading(L(faq, 'title'))}
 <section class="faq narrow">${(faq.items || []).map(i => `<details><summary>${esc(L(i, 'question'))}</summary>${paras(L(i, 'answer'))}</details>`).join('')}</section>${invitation(c)}` });
 
-  const tallyId = (String(S.tally_form || '').trim().match(/^(?:https?:\/\/tally\.so\/(?:r|embed)\/)?([A-Za-z0-9_-]{3,24})(?:[?#/].*)?$/) || [])[1];
+  const tallyId = (String((lang === 'en' ? S.tally_form_en || S.tally_form : S.tally_form) || '').trim().match(/^(?:https?:\/\/tally\.so\/(?:r|embed)\/)?([A-Za-z0-9_-]{3,24})(?:[?#/].*)?$/) || [])[1];
   const tallyBlock = tallyId ? `<div class="tally"><iframe data-tally-src="https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="460" frameborder="0" marginheight="0" marginwidth="0" title="${esc(L(contact, 'title'))}"></iframe></div>
 <p class="note"><a class="link" href="https://tally.so/r/${tallyId}" target="_blank" rel="noopener">${t.open_form} ↗</a></p><script async src="https://tally.so/widgets/embed.js"></script>` : '';
   render(lang, 'contact/', { title: t.contact, image: contact.image, body: (c) => `
