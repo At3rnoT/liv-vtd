@@ -1,18 +1,18 @@
 {
   "title_sk": "Elegancia s ľahkosťou",
   "title_en": "Effortless Elegance",
-  "text_sk": "Spojenie elegancie a hravosti.",
-  "text_en": "A blend of elegance and playfulness.",
+  "text_sk": "Spojenie elegancie a hravosti",
+  "text_en": "A blend of elegance and playfulness",
+  "series": true,
   "photo": "/media/creative/portret-sofa.png",
   "photos": [
-    "/media/creative/portret-02.jpg",
     "/media/creative/portret-04.jpg",
-    "/media/creative/portret-05.jpg"
+    "/media/dscf4886.jpg",
+    "/media/dscf4800.jpg",
+    "/media/dscf4854.jpg",
+    "/media/dscf4851.jpg",
+    "/media/creative/portret-02.jpg"
   ],
-  "sections": [],
   "order": 1,
-  "published": true,
-  "series": true,
-  "detail_text_sk": "",
-  "detail_text_en": ""
+  "published": true
 }
