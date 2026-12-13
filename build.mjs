@@ -234,7 +234,7 @@ ${creative.design?.length ? `<section class="design">${grid(c, creative.design, 
 
   for (const x of areas) {
     render(lang, `areas/${x.slug}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
-${heading(L(x, 'title'), L(x, 'text'))}
+${heading(L(x, 'title'), x.series ? (x[`detail_text_${lang}`] || '') : L(x, 'text'))}
 ${x.photos?.length ? `<section class="wide">${grid(c, x.photos, L(x, 'title'))}</section>` : (x.sections || []).some(s => s.photos?.length) ? '' : `<p class="center">${t.area_soon}</p>`}
 ${(x.sections || []).filter(s => s.photos?.length).map((s, n) => `<section class="wide area-sec"><h2>${String(n + 1).padStart(2, '0')} — ${esc(L(s, 'title'))}</h2>${grid(c, s.photos, L(s, 'title'))}</section>`).join('')}
 <p class="center"><a class="button" href="${c.href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p>
