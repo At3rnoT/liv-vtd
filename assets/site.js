@@ -107,18 +107,6 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   addEventListener('load', fit);
 });
 
-// sections fade in softly while scrolling
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('main > section:not(.hero-id)').forEach((s) => { s.classList.add('reveal'); io.observe(s); });
-}
-
-// photos sharpen up from a blurred preview as they arrive
-document.querySelectorAll('img.lq').forEach((img) => {
-  if (img.complete && img.naturalWidth) return;
-  img.addEventListener('load', () => img.classList.add('ld'), { once: true });
-});
-
 // remember the language; offer English to visitors whose browser is set to English
 (() => {
   const sw = document.querySelector('.top .lang');
