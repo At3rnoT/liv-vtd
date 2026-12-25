@@ -330,8 +330,8 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-head { max-width:76rem; padding-bottom:clamp(.75rem,1.5vw,1.25rem); }
 .iwoc-head .kicker { margin-bottom:1.2rem; }
 .iwoc-head h1 { margin-bottom:1.6rem; }
-.iwoc-intro { max-width:62rem; margin-inline:auto; }
-.iwoc-intro p { margin:0 auto 1em; max-width:62rem; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.85; }
+.iwoc-intro { max-width:63rem; margin-inline:auto; }
+.iwoc-intro p { margin:0 auto 1em; max-width:63rem; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.85; }
 .iwoc-wrap { width:min(100%, 83rem); margin-inline:auto; padding-inline:var(--pad); }
 .iwoc figure { margin:0; }
 .iwoc figcaption { margin-top:.75rem; color:var(--iwoc-secondary); font-size:.75rem; line-height:1.65; }
@@ -372,7 +372,7 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-fill.men { background:var(--iwoc-men); }
 .iwoc-conclusion { border-left:2px solid var(--iwoc-women); padding-left:1rem; margin-top:.7rem !important; color:var(--cream) !important; }
 .iwoc-visual { align-items:center; }
-.iwoc-visual .iwoc-art .iwoc-img { max-width:27rem; }
+.iwoc-visual .iwoc-art .iwoc-img { max-width:25rem; }
 .iwoc-merch-copy { max-width:44rem; margin:0 auto clamp(1.5rem,2.5vw,2rem); text-align:center; }
 .iwoc-merch-copy p { color:var(--iwoc-secondary); }
 .iwoc .back { margin:0 0 3.5rem; }
@@ -402,4 +402,4 @@ img.lq { background-size:cover; background-position:center; }
 
 /* Closing thought of the visual essay */
 .iwoc-closing { border-top:1px solid var(--iwoc-rule); padding-block:clamp(1.5rem,2.8vw,2.5rem); text-align:center; }
-.iwoc-closing p { max-width:42rem; margin:0 auto; font:400 clamp(1.35rem,2.4vw,2rem)/1.45 var(--serif); color:var(--cream); text-wrap:balance; }
+.iwoc-closing p { max-width:58rem; margin:0 auto; font:400 clamp(1.35rem,2.4vw,2rem)/1.45 var(--serif); color:var(--cream); text-wrap:balance; }
