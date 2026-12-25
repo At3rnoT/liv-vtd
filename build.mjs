@@ -230,7 +230,11 @@ function iwocBody(c, title) {
 <header class="page-head iwoc-head"><p class="kicker">${tx('type')}</p><h1>${esc(title)}</h1><div class="iwoc-intro">${paras(L(creative,'project_text'))}</div></header>
 <section class="iwoc-wrap iwoc-opening">${merchCarousel}<div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div></section>
 <section class="iwoc-wrap iwoc-equality"><h2>${tx('feminist_title')}</h2><div class="iwoc-comparison"><div><h3>${tx('means_title')}</h3>${list('means')}</div><div><h3>${tx('not_title')}</h3>${list('not')}</div></div></section>
-<section class="iwoc-wrap iwoc-feature iwoc-purple">
+<section class="iwoc-wrap iwoc-feature iwoc-visual">
+${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
+<div class="iwoc-feature-copy"><h2>${tx('visual_title')}</h2>${paras(L(iwoc,'visual_text'))}</div>
+</section>
+<section class="iwoc-wrap iwoc-feature iwoc-reverse iwoc-purple">
 ${illustration(iwoc.cats_photo,s?'Mačka s klbkom vlny – You’re not helping me, you live here too.':'Cat with a ball of yarn – You’re not helping me, you live here too.')}
 <div class="iwoc-feature-copy"><h2>${tx('cats_title')}</h2>${paras(L(iwoc,'cats_text'))}
 <div class="iwoc-chart"><h3>${s?'Každodenné vykonávanie domácich prác v EÚ':'Daily housework in the EU'}</h3>
@@ -241,8 +245,8 @@ ${source(index25,'EIGE Gender Equality Index 2025',s?'CARE Survey 2024, graf 24'
 <div class="iwoc-chart"><h3>${s?'Podiel ľudí žijúcich s partnerom, ktorí vnímajú domáce práce ako rovnomerne rozdelené':'Share of people living with a partner who consider household chores equally divided'}</h3>
 ${bars([['',26,41]])}
 ${source(survey,'EIGE, CARE Survey 2024',s?'správa 2026, graf 39':'2026 report, figure 39')}
-</div><p class="iwoc-conclusion">${tx('cats_conclusion')}</p></div></section>
-<section class="iwoc-wrap iwoc-feature iwoc-reverse iwoc-rust">
+</div></div></section>
+<section class="iwoc-wrap iwoc-feature iwoc-rust">
 ${illustration(iwoc.panda_photo,s?'Panda červená s účtami – Pay the bills or enjoy the candlelight.':'Red panda with bills – Pay the bills or enjoy the candlelight.')}
 <div class="iwoc-feature-copy"><h2>${tx('panda_title')}</h2>${paras(L(iwoc,'panda_text'))}
 <div class="iwoc-chart"><h3>${s?'Priemerný denný čas venovaný domácim prácam u zamestnaných ľudí':'Average daily time spent on housework among employed people'}</h3>
@@ -255,10 +259,8 @@ ${source(index21,'EIGE Gender Equality Index 2021')}
 ${bars([['',93,53]])}
 ${source(index21,'EIGE Gender Equality Index 2021')}
 </div></div></section>
-<section class="iwoc-wrap iwoc-feature iwoc-visual">
-${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
-<div class="iwoc-feature-copy"><h2>${tx('visual_title')}</h2>${paras(L(iwoc,'visual_text'))}</div>
-</section>
+
+<section class="iwoc-wrap iwoc-closing"><p>${tx('cats_conclusion')}</p></section>
 <p class="center back"><a class="link" href="${c.href('')}#areas">← ${t.back_home}</a></p>
 </article>`;
 }

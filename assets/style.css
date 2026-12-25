@@ -399,3 +399,7 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-merch-controls button:focus-visible { outline:2px solid #e8c783; outline-offset:4px; }
 @media (max-width:860px) { .iwoc-merch-track { grid-auto-columns:calc((100% - var(--merch-gap))/2); } }
 @media (max-width:600px) { .iwoc-merch-track { grid-auto-columns:82%; } }
+
+/* Closing thought of the visual essay */
+.iwoc-closing { border-top:1px solid var(--iwoc-rule); padding-block:clamp(2rem,4vw,3.8rem); text-align:center; }
+.iwoc-closing p { max-width:42rem; margin:0 auto; font:400 clamp(1.35rem,2.4vw,2rem)/1.45 var(--serif); color:var(--cream); text-wrap:balance; }
