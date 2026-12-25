@@ -228,12 +228,12 @@ function iwocBody(c, title) {
 
   return `<article class="iwoc">
 <header class="page-head iwoc-head"><p class="kicker">${tx('type')}</p><h1>${esc(title)}</h1><div class="iwoc-intro">${paras(L(creative,'project_text'))}</div></header>
-<section class="iwoc-wrap iwoc-opening"><div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div>${merchCarousel}</section>
 <section class="iwoc-wrap iwoc-equality"><h2>${tx('feminist_title')}</h2><div class="iwoc-comparison"><div><h3>${tx('means_title')}</h3>${list('means')}</div><div><h3>${tx('not_title')}</h3>${list('not')}</div></div></section>
 <section class="iwoc-wrap iwoc-feature iwoc-visual">
 ${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
 <div class="iwoc-feature-copy"><h2>${tx('visual_title')}</h2>${paras(L(iwoc,'visual_text'))}</div>
 </section>
+<section class="iwoc-wrap iwoc-opening"><div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div>${merchCarousel}</section>
 <section class="iwoc-wrap iwoc-feature iwoc-reverse iwoc-purple">
 ${illustration(iwoc.cats_photo,s?'Mačka s klbkom vlny – You’re not helping me, you live here too.':'Cat with a ball of yarn – You’re not helping me, you live here too.')}
 <div class="iwoc-feature-copy"><h2>${tx('cats_title')}</h2>${paras(L(iwoc,'cats_text'))}
@@ -261,6 +261,7 @@ ${source(index21,'EIGE Gender Equality Index 2021')}
 </div></div></section>
 
 <section class="iwoc-wrap iwoc-closing"><p>${tx('cats_conclusion')}</p></section>
+<p class="center"><a class="button" href="${c.href('contact/')}">${esc(L(services, 'button') || t.write)}</a></p>
 <p class="center back"><a class="link" href="${c.href('')}#areas">← ${t.back_home}</a></p>
 </article>`;
 }
