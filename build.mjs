@@ -234,9 +234,10 @@ function iwocBody(c, title) {
 ${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
 </section>
 <section class="iwoc-wrap iwoc-opening"><div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div>${merchCarousel}</section>
-<section class="iwoc-wrap iwoc-feature iwoc-reverse iwoc-purple">
+<section class="iwoc-wrap iwoc-feature iwoc-data iwoc-reverse iwoc-purple">
+<div class="iwoc-feature-copy iwoc-feature-intro"><h2>${tx('cats_title')}</h2>${paras(L(iwoc,'cats_text'))}</div>
 ${illustration(iwoc.cats_photo,s?'Mačka s klbkom vlny – You’re not helping me, you live here too.':'Cat with a ball of yarn – You’re not helping me, you live here too.')}
-<div class="iwoc-feature-copy"><h2>${tx('cats_title')}</h2>${paras(L(iwoc,'cats_text'))}
+<div class="iwoc-feature-copy iwoc-feature-stats">
 <div class="iwoc-chart"><h3>${s?'Každodenné vykonávanie domácich prác v EÚ':'Daily housework in the EU'}</h3>
 <p class="iwoc-chart-unit">${s?'Podiel populácie vo veku 16 – 74 rokov':'Share of the population aged 16–74'}</p>
 ${bars([[s?'Celková populácia':'Overall population',59,33],[s?'Páry bez detí':'Couples without children',57,33],[s?'Páry s deťmi':'Couples with children',67,33]])}
@@ -246,9 +247,10 @@ ${source(index25,'EIGE Gender Equality Index 2025',s?'CARE Survey 2024, graf 24'
 ${bars([['',26,41]])}
 ${source(survey,'EIGE, CARE Survey 2024',s?'správa 2026, graf 39':'2026 report, figure 39')}
 </div></div></section>
-<section class="iwoc-wrap iwoc-feature iwoc-rust">
+<section class="iwoc-wrap iwoc-feature iwoc-data iwoc-rust">
+<div class="iwoc-feature-copy iwoc-feature-intro"><h2>${tx('panda_title')}</h2>${paras(L(iwoc,'panda_text'))}</div>
 ${illustration(iwoc.panda_photo,s?'Panda červená s účtami – Pay the bills or enjoy the candlelight.':'Red panda with bills – Pay the bills or enjoy the candlelight.')}
-<div class="iwoc-feature-copy"><h2>${tx('panda_title')}</h2>${paras(L(iwoc,'panda_text'))}
+<div class="iwoc-feature-copy iwoc-feature-stats">
 <div class="iwoc-chart"><h3>${s?'Priemerný denný čas venovaný domácim prácam u zamestnaných ľudí':'Average daily time spent on housework among employed people'}</h3>
 ${bars([['',2.3,1.6]],3,'h')}
 <p class="iwoc-chart-unit">${s?'Stupnica: 0 – 3 hodiny':'Scale: 0–3 hours'}</p>

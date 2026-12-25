@@ -354,6 +354,12 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-feature-copy > p { margin:0 0 1.4rem; color:var(--iwoc-secondary); }
 .iwoc-reverse .iwoc-art { grid-column:2; grid-row:1; }
 .iwoc-reverse .iwoc-feature-copy { grid-column:1; grid-row:1; }
+/* Data sections: keep the desktop illustration beside the intro and charts. */
+.iwoc-data { grid-template-areas:"art intro" "art stats"; grid-template-rows:auto 1fr; row-gap:0; }
+.iwoc-data.iwoc-reverse { grid-template-areas:"intro art" "stats art"; }
+.iwoc-feature.iwoc-data .iwoc-art { grid-area:art; }
+.iwoc-feature.iwoc-data .iwoc-feature-intro { grid-area:intro; }
+.iwoc-feature.iwoc-data .iwoc-feature-stats { grid-area:stats; }
 .iwoc-chart { border-top:1px solid var(--iwoc-rule); padding:1.15rem 0 1.15rem; }
 .iwoc-chart h3 { font:500 .92rem/1.5 var(--sans); margin:0 0 .45rem; color:var(--cream); }
 .iwoc-chart-unit, .iwoc-source { color:var(--iwoc-secondary); font-size:.72rem; line-height:1.6; margin:.2rem 0 .7rem; }
@@ -380,6 +386,8 @@ img.lq { background-size:cover; background-position:center; }
 @media (max-width: 860px) {
   .iwoc-feature { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .iwoc-visual .iwoc-art { order:0; }
+  .iwoc-data, .iwoc-data.iwoc-reverse { grid-template-areas:"intro" "art" "stats"; grid-template-rows:auto auto auto; gap:1.5rem; }
+  .iwoc-data .iwoc-feature-intro > p:last-child { margin-bottom:0; }
   .iwoc-feature-copy { max-width:40rem; margin-inline:auto; width:100%; }
   .iwoc-art .iwoc-img { max-width:28rem; }
   .iwoc-reverse .iwoc-art, .iwoc-reverse .iwoc-feature-copy { grid-column:auto; grid-row:auto; }
