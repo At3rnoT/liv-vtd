@@ -327,7 +327,7 @@ img.lq { background-size:cover; background-position:center; }
 
 /* Invisible Weight of Care — editorial case study */
 .iwoc { --iwoc-rule: #efe8de30; --iwoc-secondary: #c9bfb3; }
-.iwoc-head { max-width:76rem; padding-bottom:clamp(2rem,4vw,4rem); }
+.iwoc-head { max-width:76rem; padding-bottom:clamp(.75rem,1.5vw,1.25rem); }
 .iwoc-head .kicker { margin-bottom:1.2rem; }
 .iwoc-head h1 { margin-bottom:1.6rem; }
 .iwoc-intro { max-width:47rem; margin-inline:auto; }
@@ -338,14 +338,14 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-img { display:block; min-width:0; }
 .iwoc-img img { width:100%; height:auto; background-color:#f5eddd; }
 .iwoc-img:focus-visible { outline:2px solid #e8c783; outline-offset:3px; }
-.iwoc-equality { padding-block:clamp(3.5rem,7vw,6.5rem); }
+.iwoc-equality { padding-block:clamp(1.5rem,2.7vw,2.5rem); }
 .iwoc-equality h2 { text-align:center; }
 .iwoc-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.3rem,4vw,4rem); max-width:62rem; margin:2.5rem auto 0; }
 .iwoc-comparison>div { border-top:1px solid var(--iwoc-rule); padding-top:1.3rem; }
 .iwoc-comparison h3 { font:400 clamp(1.45rem,2.1vw,1.9rem)/1.2 var(--serif); margin:0 0 1rem; color:var(--cream); }
 .iwoc-comparison ul { padding-left:1.1rem; margin:0; color:var(--iwoc-secondary); line-height:1.8; }
 .iwoc-comparison li + li { margin-top:.3rem; }
-.iwoc-feature { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(1.8rem,5vw,5rem); align-items:start; padding-block:clamp(2.5rem,5.5vw,5.2rem); }
+.iwoc-feature { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(1.8rem,5vw,5rem); align-items:start; padding-block:clamp(1.5rem,3vw,2.75rem); }
 .iwoc-feature + .iwoc-feature { border-top:1px solid var(--iwoc-rule); }
 .iwoc-art { align-self:center; min-width:0; }
 .iwoc-art .iwoc-img { max-width:34rem; margin-inline:auto; }
@@ -373,7 +373,7 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-conclusion { border-left:2px solid var(--iwoc-women); padding-left:1rem; margin-top:.7rem !important; color:var(--cream) !important; }
 .iwoc-visual { align-items:center; }
 .iwoc-visual .iwoc-art .iwoc-img { max-width:27rem; }
-.iwoc-merch-copy { max-width:44rem; margin:0 auto clamp(2rem,4vw,3rem); text-align:center; }
+.iwoc-merch-copy { max-width:44rem; margin:0 auto clamp(1.5rem,2.5vw,2rem); text-align:center; }
 .iwoc-merch-copy p { color:var(--iwoc-secondary); }
 .iwoc .back { margin:0 0 3.5rem; }
 @media (max-width: 860px) {
@@ -401,5 +401,5 @@ img.lq { background-size:cover; background-position:center; }
 @media (max-width:600px) { .iwoc-merch-track { grid-auto-columns:82%; } }
 
 /* Closing thought of the visual essay */
-.iwoc-closing { border-top:1px solid var(--iwoc-rule); padding-block:clamp(2rem,4vw,3.8rem); text-align:center; }
+.iwoc-closing { border-top:1px solid var(--iwoc-rule); padding-block:clamp(1.5rem,2.8vw,2.5rem); text-align:center; }
 .iwoc-closing p { max-width:42rem; margin:0 auto; font:400 clamp(1.35rem,2.4vw,2rem)/1.45 var(--serif); color:var(--cream); text-wrap:balance; }
