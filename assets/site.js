@@ -122,3 +122,60 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
   bar.querySelector('button').onclick = () => { set('sk'); bar.remove(); };
   document.body.append(bar);
 })();
+
+
+// Invisible Weight of Care: manual, accessible gallery with native touch swiping.
+function merchCarouselSetup(root) {
+  const track = root.querySelector('.iwoc-merch-track');
+  const controls = root.querySelector('.iwoc-merch-controls');
+  const prev = controls.querySelector('.prev'), next = controls.querySelector('.next'), dotsBox = controls.querySelector('.dots');
+  const cards = [...track.children];
+  if (cards.length < 2) return;
+  let stops = [], dots = [], active = 0;
+  const sync = () => {
+    if (!stops.length) return;
+    active = stops.reduce((best,p,i) => Math.abs(p-track.scrollLeft) < Math.abs(stops[best]-track.scrollLeft) ? i : best,0);
+    dots.forEach((dot,i) => {
+      if (i===active) dot.setAttribute('aria-current','true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+  const go = i => {
+    if (!stops.length) return;
+    const k=(i+stops.length)%stops.length;
+    track.scrollTo({left:stops[k],behavior:'auto'});
+    sync();
+  };
+  const fit = () => {
+    const max = Math.max(0, track.scrollWidth-track.clientWidth);
+    const first = cards[0].offsetLeft;
+    const positions = cards.map(card => Math.min(max, Math.max(0, card.offsetLeft-first)));
+    stops = [...positions,max].filter((p,i,a) => i===0 || Math.abs(p-a[i-1]) > 2);
+    controls.hidden = stops.length < 2;
+    if (dots.length!==stops.length) {
+      dotsBox.replaceChildren();
+      dots=stops.map((_,i) => {
+        const d=document.createElement('button');
+        d.type='button';
+        d.setAttribute('aria-label',`${root.dataset.slideLabel} ${i+1}`);
+        d.addEventListener('click',()=>go(i));
+        dotsBox.append(d);
+        return d;
+      });
+    }
+    sync();
+  };
+  prev.addEventListener('click',()=>go(active-1));
+  next.addEventListener('click',()=>go(active+1));
+  track.addEventListener('scroll',sync,{passive:true});
+  root.addEventListener('keydown',e=>{
+    if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
+      e.preventDefault();
+      go(active+(e.key==='ArrowRight'?1:-1));
+    }
+  });
+  addEventListener('resize',fit);
+  if (typeof ResizeObserver==='function') new ResizeObserver(fit).observe(track);
+  fit();
+}
+document.querySelectorAll('[data-iwoc-carousel]').forEach(merchCarouselSetup);

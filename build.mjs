@@ -209,7 +209,6 @@ function iwocBody(c, title) {
     const i = images.get(src);
     return `<a class="iwoc-img" href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, src, alt, sizes)}</a>`;
   };
-  const gallery = (paths, alts, type) => `<div class="iwoc-gallery ${type}" ${lightboxAttrs(t)}>${paths.map((src, i) => photo(src, alts[i] || title, '(max-width: 600px) 90vw, 33vw')).join('')}</div>`;
   const illustration = (src, alt) => `<div class="iwoc-art" ${lightboxAttrs(t)}>${photo(src, alt)}</div>`;
   const list = (k) => `<ul>${L(iwoc,k).split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const women = s ? 'Ženy' : 'Women', men = s ? 'Muži' : 'Men';
@@ -219,11 +218,17 @@ function iwocBody(c, title) {
   const index25='https://eige.europa.eu/publications-resources/publications/gender-equality-index-2025-sharper-data-changing-world';
   const survey='https://eige.europa.eu/publications-resources/publications/sharing-care-closing-gender-gaps-care-survey-2024';
   const index21='https://eige.europa.eu/publications-resources/toolkits-guides/gender-equality-index-2021-report/gender-differences-household-chores';
-  const capsAlts=s?['Šiltovka s ilustráciou vydry','Šiltovky s ilustráciou mačky','Šiltovka s ilustráciou pandy červenej']:['Cap with an otter illustration','Caps with a cat illustration','Cap with a red panda illustration'];
-  const shirtAlts=s?['Tričko zozadu s nápisom You’re not helping me, you live here too.','Mockup trička s vydrou spredu a zozadu']:['Back of a T-shirt with the slogan You’re not helping me, you live here too.','Front and back of the otter T-shirt concept'];
+  const merchAlts = {"/media/neviditelna-vaha-starostlivosti/ciapka-panda.jpg":["Šiltovka s ilustráciou pandy červenej","Cap with a red panda illustration"],"/media/neviditelna-vaha-starostlivosti/tricko-zozadu.jpg":["Tričko zozadu s nápisom You’re not helping me, you live here too.","Back of a T-shirt with the slogan You’re not helping me, you live here too."],"/media/neviditelna-vaha-starostlivosti/ciapka-vydra.jpg":["Šiltovka s ilustráciou vydry","Cap with an otter illustration"],"/media/neviditelna-vaha-starostlivosti/tricko-obojstranne-kremove.webp":["Mockup trička s vydrou spredu a zozadu","Front and back of the otter T-shirt concept"],"/media/neviditelna-vaha-starostlivosti/ciapky.jpg":["Šiltovky s ilustráciou mačky","Caps with a cat illustration"]};
+  const merchLabel = s ? 'Galéria merchu' : 'Merchandise gallery';
+  const merchPhotos = (iwoc.merch_photos || []).filter(Boolean);
+  const merchCarousel = `<div class="iwoc-merch-carousel" data-iwoc-carousel data-slide-label="${s?'Fotografia':'Photo'}" role="region" aria-label="${merchLabel}">
+<div class="iwoc-merch-track" tabindex="0" aria-label="${merchLabel}" ${lightboxAttrs(t)}>${merchPhotos.map(src => photo(src,merchAlts[src]?.[s?0:1] || merchLabel,'(max-width: 600px) 78vw, 33vw')).join('')}</div>
+<div class="arrows iwoc-merch-controls" hidden><button type="button" class="prev" aria-label="${t.prev}">‹</button><span class="dots" role="group" aria-label="${s?'Výber fotografie':'Choose photo'}"></span><button type="button" class="next" aria-label="${t.next}">›</button></div>
+</div>`;
+
   return `<article class="iwoc">
 <header class="page-head iwoc-head"><p class="kicker">${tx('type')}</p><h1>${esc(title)}</h1><div class="iwoc-intro">${paras(L(creative,'project_text'))}</div></header>
-<section class="iwoc-wrap iwoc-opening"><figure>${gallery(iwoc.caps,capsAlts,'iwoc-caps')}<figcaption>${tx('caps_caption')}</figcaption></figure></section>
+<section class="iwoc-wrap iwoc-opening">${merchCarousel}<div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div></section>
 <section class="iwoc-wrap iwoc-equality"><h2>${tx('feminist_title')}</h2><div class="iwoc-comparison"><div><h3>${tx('means_title')}</h3>${list('means')}</div><div><h3>${tx('not_title')}</h3>${list('not')}</div></div></section>
 <section class="iwoc-wrap iwoc-feature iwoc-purple">
 ${illustration(iwoc.cats_photo,s?'Mačka s klbkom vlny – You’re not helping me, you live here too.':'Cat with a ball of yarn – You’re not helping me, you live here too.')}
@@ -254,7 +259,6 @@ ${source(index21,'EIGE Gender Equality Index 2021')}
 ${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
 <div class="iwoc-feature-copy"><h2>${tx('visual_title')}</h2>${paras(L(iwoc,'visual_text'))}</div>
 </section>
-<section class="iwoc-wrap iwoc-merch"><div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div><figure>${gallery(iwoc.shirts,shirtAlts,'iwoc-shirts')}<figcaption>${tx('shirts_caption')}</figcaption></figure></section>
 <p class="center back"><a class="link" href="${c.href('')}#areas">← ${t.back_home}</a></p>
 </article>`;
 }
@@ -357,7 +361,7 @@ const wanted = new Set([home.hero_image, home.intro_image, about.photo, contact.
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(iwoc.caps || []), iwoc.cats_photo, iwoc.panda_photo, iwoc.otter_photo, ...(iwoc.shirts || []), ...areas.flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(iwoc.merch_photos || []), iwoc.cats_photo, iwoc.panda_photo, iwoc.otter_photo, ...areas.flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);

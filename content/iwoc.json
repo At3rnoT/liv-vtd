@@ -1,20 +1,9 @@
 {
   "type_sk": "Autorský projekt · Ilustrácia · Sociálny dizajn",
   "type_en": "Personal project · Illustration · Social design",
-  "caps": [
-    "/media/neviditelna-vaha-starostlivosti/ciapka-vydra.jpg",
-    "/media/neviditelna-vaha-starostlivosti/ciapky.jpg",
-    "/media/neviditelna-vaha-starostlivosti/ciapka-panda.jpg"
-  ],
   "cats_photo": "/media/neviditelna-vaha-starostlivosti/plagat-macka.jpg",
   "panda_photo": "/media/neviditelna-vaha-starostlivosti/plagat-panda.jpg",
   "otter_photo": "/media/neviditelna-vaha-starostlivosti/plagat-vydra.jpg",
-  "shirts": [
-    "/media/neviditelna-vaha-starostlivosti/tricko-zozadu.jpg",
-    "/media/neviditelna-vaha-starostlivosti/tricko-obojstranne-kremove.webp"
-  ],
-  "caps_caption_sk": "Návrhy šiltoviek s autorskými ilustráciami.",
-  "caps_caption_en": "Cap concepts featuring original illustrations.",
   "feminist_title_sk": "O čom je rodová rovnosť?",
   "feminist_title_en": "What is gender equality about?",
   "means_title_sk": "Feminizmus znamená",
@@ -43,6 +32,11 @@
   "merch_title_en": "From illustration to merch",
   "merch_text_sk": "Súčasťou vizuálnej eseje sú aj návrhy merchu – šiltoviek a tričiek, ktoré prenášajú myšlienku projektu do každodenného života. Vizuálny koncept má potenciál rozvíjať sa ďalej ako súčasť spoločenskej kampane, komunikácie na sociálnych sieťach a ďalších formátov.",
   "merch_text_en": "The visual essay also includes merchandise concepts: caps and T-shirts that bring its message into everyday life. The visual system can be developed further as part of a social awareness campaign, social media communication and other formats.",
-  "shirts_caption_sk": "Vizualizácie návrhov tričiek – zadná strana a predná aj zadná strana s motívom vydry.",
-  "shirts_caption_en": "T-shirt concept mockups – the back view and the front-and-back design featuring the otter."
+  "merch_photos": [
+    "/media/neviditelna-vaha-starostlivosti/ciapka-panda.jpg",
+    "/media/neviditelna-vaha-starostlivosti/tricko-zozadu.jpg",
+    "/media/neviditelna-vaha-starostlivosti/ciapka-vydra.jpg",
+    "/media/neviditelna-vaha-starostlivosti/tricko-obojstranne-kremove.webp",
+    "/media/neviditelna-vaha-starostlivosti/ciapky.jpg"
+  ]
 }
