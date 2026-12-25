@@ -324,3 +324,73 @@ img.lq { background-size:cover; background-position:center; }
 /* Static presentation: no motion effects anywhere on the site. */
 *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 @view-transition { navigation:none; }
+
+/* Invisible Weight of Care — editorial case study */
+.iwoc { --iwoc-rule: #efe8de30; --iwoc-secondary: #c9bfb3; }
+.iwoc-head { max-width:76rem; padding-bottom:clamp(2rem,4vw,4rem); }
+.iwoc-head .kicker { margin-bottom:1.2rem; }
+.iwoc-head h1 { margin-bottom:1.6rem; }
+.iwoc-intro { max-width:47rem; margin-inline:auto; }
+.iwoc-intro p { margin:0 auto 1em; max-width:47rem; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.85; }
+.iwoc-wrap { width:min(100%, 83rem); margin-inline:auto; padding-inline:var(--pad); }
+.iwoc figure { margin:0; }
+.iwoc figcaption { margin-top:.75rem; color:var(--iwoc-secondary); font-size:.75rem; line-height:1.65; }
+.iwoc-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.65rem,1.5vw,1.15rem); align-items:start; }
+.iwoc-gallery.iwoc-shirts { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:64rem; margin-inline:auto; }
+.iwoc-img { display:block; min-width:0; }
+.iwoc-img img { width:100%; height:auto; background-color:#f5eddd; }
+.iwoc-img:focus-visible { outline:2px solid #e8c783; outline-offset:3px; }
+.iwoc-gallery + figcaption { text-align:center; }
+.iwoc-equality { padding-block:clamp(3.5rem,7vw,6.5rem); }
+.iwoc-equality h2 { text-align:center; }
+.iwoc-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.3rem,4vw,4rem); max-width:62rem; margin:2.5rem auto 0; }
+.iwoc-comparison>div { border-top:1px solid var(--iwoc-rule); padding-top:1.3rem; }
+.iwoc-comparison h3 { font:400 clamp(1.45rem,2.1vw,1.9rem)/1.2 var(--serif); margin:0 0 1rem; color:var(--cream); }
+.iwoc-comparison ul { padding-left:1.1rem; margin:0; color:var(--iwoc-secondary); line-height:1.8; }
+.iwoc-comparison li + li { margin-top:.3rem; }
+.iwoc-feature { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(1.8rem,5vw,5rem); align-items:start; padding-block:clamp(2.5rem,5.5vw,5.2rem); }
+.iwoc-feature + .iwoc-feature { border-top:1px solid var(--iwoc-rule); }
+.iwoc-art { align-self:center; min-width:0; }
+.iwoc-art .iwoc-img { max-width:34rem; margin-inline:auto; }
+.iwoc-feature-copy { min-width:0; }
+.iwoc-feature-copy > h2 { text-transform:none; font-size:clamp(2rem,3.8vw,3.6rem); margin:0 0 1rem; line-height:1.1; text-wrap:balance; }
+.iwoc-feature-copy > p { margin:0 0 1.4rem; color:var(--iwoc-secondary); }
+.iwoc-reverse .iwoc-art { grid-column:2; grid-row:1; }
+.iwoc-reverse .iwoc-feature-copy { grid-column:1; grid-row:1; }
+.iwoc-chart { border-top:1px solid var(--iwoc-rule); padding:1.15rem 0 1.15rem; }
+.iwoc-chart h3 { font:500 .92rem/1.5 var(--sans); margin:0 0 .45rem; color:var(--cream); }
+.iwoc-chart-unit, .iwoc-source { color:var(--iwoc-secondary); font-size:.72rem; line-height:1.6; margin:.2rem 0 .7rem; }
+.iwoc-source { margin:.75rem 0 0; }
+.iwoc-source a { text-underline-offset:.2em; }
+.iwoc-pair { display:grid; gap:.3rem; margin:.65rem 0; }
+.iwoc-pair h4 { font:500 .74rem/1.4 var(--sans); color:var(--iwoc-secondary); margin:.35rem 0 .1rem; }
+.iwoc-bar-row { display:grid; grid-template-columns:3.75rem minmax(0,1fr) 3.2rem; gap:.5rem; align-items:center; font-size:.76rem; font-variant-numeric:tabular-nums; }
+.iwoc-bar-label { color:var(--iwoc-secondary); }
+.iwoc-bar-row b { font-weight:500; text-align:right; white-space:nowrap; }
+.iwoc-track { height:1rem; border-radius:2px; background:#efe8de13; overflow:hidden; }
+.iwoc-fill { display:block; height:100%; border-radius:2px; }
+.iwoc-purple { --iwoc-women:#b37d9c; --iwoc-men:#d6bdcd; }
+.iwoc-rust { --iwoc-women:#d87657; --iwoc-men:#ecc4ad; }
+.iwoc-fill.women { background:var(--iwoc-women); }
+.iwoc-fill.men { background:var(--iwoc-men); }
+.iwoc-conclusion { border-left:2px solid var(--iwoc-women); padding-left:1rem; margin-top:.7rem !important; color:var(--cream) !important; }
+.iwoc-visual { align-items:center; }
+.iwoc-visual .iwoc-art .iwoc-img { max-width:27rem; }
+.iwoc-merch { padding-block:clamp(3rem,7vw,6rem); border-top:1px solid var(--iwoc-rule); }
+.iwoc-merch-copy { max-width:44rem; margin:0 auto 2rem; text-align:center; }
+.iwoc-merch-copy p { color:var(--iwoc-secondary); }
+.iwoc .back { margin:0 0 3.5rem; }
+@media (max-width: 860px) {
+  .iwoc-feature { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .iwoc-feature-copy { max-width:40rem; margin-inline:auto; width:100%; }
+  .iwoc-art .iwoc-img { max-width:28rem; }
+  .iwoc-reverse .iwoc-art, .iwoc-reverse .iwoc-feature-copy { grid-column:auto; grid-row:auto; }
+}
+@media (max-width:600px) {
+  .iwoc-head { padding-top:7rem; }
+  .iwoc-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .iwoc-caps > :last-child:nth-child(odd) { grid-column:1/-1; width:calc((100% - .6rem)/2); justify-self:center; }
+  .iwoc-gallery.iwoc-shirts { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .iwoc-comparison { grid-template-columns:minmax(0,1fr); margin-top:1.5rem; }
+  .iwoc-bar-row { grid-template-columns:3.25rem minmax(0,1fr) 3.1rem; gap:.35rem; }
+}

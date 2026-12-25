@@ -34,6 +34,8 @@ const reviews = read('content/reviews.json');
 const education = read('content/education.json');
 const partners = read('content/partners.json');
 const creative = read('content/creative.json');
+const iwoc = read('content/iwoc.json');
+const iwocArea = areas.find(a => a.slug === 'autorsky-projekt');
 const services = read('content/services.json');
 const galleries = folder('content/galleries').filter(g => g.published !== false)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
@@ -86,15 +88,15 @@ function pic(root, src, alt = '', sizes = '100vw', cls = '', eager = false) {
 }
 
 // ---------- page frame ----------
-function render(lang, route, { title, description, image, body, cls = '' }) {
-  allRoutes.add(route);
+function render(lang, route, { title, description, image, body, cls = '', canonicalRoute = route }) {
+  if (canonicalRoute === route) allRoutes.add(route);
   const t = UI[lang];
   const other = lang === 'sk' ? 'en' : 'sk';
   const dir = (lang === 'en' ? 'en/' : '') + route;
   const root = '../'.repeat(dir.split('/').filter(Boolean).length);
   const href = (r, l = lang) => (root + (l === 'en' ? 'en/' : '') + r + (PREVIEW ? 'index.html' : '')) || './';
   const base = String(S.site_url || '').replace(/\/$/, '');
-  const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${route}`;
+  const abs = (l) => `${base}/${l === 'en' ? 'en/' : ''}${canonicalRoute}`;
   const L = (o, k) => o?.[`${k}_${lang}`] || o?.[`${k}_sk`] || '';
   const nav = [['', t.home], ['#areas', t.creative], ['contact/', t.contact]];
   const current = (r) => r === route || (r && route.startsWith(r)) ? ' aria-current="page"' : '';
@@ -199,6 +201,64 @@ const creativeBlock = (c, { full = false } = {}) => {
 const invitation = () => '';
 const heading = (title, sub = '') => `<section class="page-head"><h1>${esc(title)}</h1>${sub ? paras(sub) : ''}</section>`;
 
+function iwocBody(c, title) {
+  const { L, lang, root, t } = c;
+  const s = lang === 'sk';
+  const tx = (k) => esc(L(iwoc, k));
+  const photo = (src, alt, sizes = '(max-width: 760px) 90vw, 35vw') => {
+    const i = images.get(src);
+    return `<a class="iwoc-img" href="${i ? root + fileOf(i, i.sizes.at(-1)) : '#'}">${pic(root, src, alt, sizes)}</a>`;
+  };
+  const gallery = (paths, alts, type) => `<div class="iwoc-gallery ${type}" ${lightboxAttrs(t)}>${paths.map((src, i) => photo(src, alts[i] || title, '(max-width: 600px) 90vw, 33vw')).join('')}</div>`;
+  const illustration = (src, alt) => `<div class="iwoc-art" ${lightboxAttrs(t)}>${photo(src, alt)}</div>`;
+  const list = (k) => `<ul>${L(iwoc,k).split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const women = s ? 'Ženy' : 'Women', men = s ? 'Muži' : 'Men';
+  const format = (n, unit) => `${String(n).replace('.',s ? ',' : '.')} ${unit}`;
+  const bars = (rows, max=100, unit='%') => `<div class="iwoc-bars">${rows.map(([label, w, m]) => `<div class="iwoc-pair">${label ? `<h4>${esc(label)}</h4>` : ''}${[[women,w,'women'],[men,m,'men']].map(([who,n,gender]) => `<div class="iwoc-bar-row"><span class="iwoc-bar-label">${who}</span><div class="iwoc-track" aria-hidden="true"><span class="iwoc-fill ${gender}" style="width:${n/max*100}%"></span></div><b>${format(n,unit)}</b></div>`).join('')}</div>`).join('')}</div>`;
+  const source = (url, label, details='') => `<p class="iwoc-source">${s?'Zdroj':'Source'}: <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>${details ? ` · ${esc(details)}` : ''}</p>`;
+  const index25='https://eige.europa.eu/publications-resources/publications/gender-equality-index-2025-sharper-data-changing-world';
+  const survey='https://eige.europa.eu/publications-resources/publications/sharing-care-closing-gender-gaps-care-survey-2024';
+  const index21='https://eige.europa.eu/publications-resources/toolkits-guides/gender-equality-index-2021-report/gender-differences-household-chores';
+  const capsAlts=s?['Šiltovka s ilustráciou vydry','Šiltovky s ilustráciou mačky','Šiltovka s ilustráciou pandy červenej']:['Cap with an otter illustration','Caps with a cat illustration','Cap with a red panda illustration'];
+  const shirtAlts=s?['Tričko zozadu s nápisom You’re not helping me, you live here too.','Mockup trička s vydrou spredu a zozadu']:['Back of a T-shirt with the slogan You’re not helping me, you live here too.','Front and back of the otter T-shirt concept'];
+  return `<article class="iwoc">
+<header class="page-head iwoc-head"><p class="kicker">${tx('type')}</p><h1>${esc(title)}</h1><div class="iwoc-intro">${paras(L(creative,'project_text'))}</div></header>
+<section class="iwoc-wrap iwoc-opening"><figure>${gallery(iwoc.caps,capsAlts,'iwoc-caps')}<figcaption>${tx('caps_caption')}</figcaption></figure></section>
+<section class="iwoc-wrap iwoc-equality"><h2>${tx('feminist_title')}</h2><div class="iwoc-comparison"><div><h3>${tx('means_title')}</h3>${list('means')}</div><div><h3>${tx('not_title')}</h3>${list('not')}</div></div></section>
+<section class="iwoc-wrap iwoc-feature iwoc-purple">
+${illustration(iwoc.cats_photo,s?'Mačka s klbkom vlny – You’re not helping me, you live here too.':'Cat with a ball of yarn – You’re not helping me, you live here too.')}
+<div class="iwoc-feature-copy"><h2>${tx('cats_title')}</h2>${paras(L(iwoc,'cats_text'))}
+<div class="iwoc-chart"><h3>${s?'Každodenné vykonávanie domácich prác v EÚ':'Daily housework in the EU'}</h3>
+<p class="iwoc-chart-unit">${s?'Podiel populácie vo veku 16 – 74 rokov':'Share of the population aged 16–74'}</p>
+${bars([[s?'Celková populácia':'Overall population',59,33],[s?'Páry bez detí':'Couples without children',57,33],[s?'Páry s deťmi':'Couples with children',67,33]])}
+${source(index25,'EIGE Gender Equality Index 2025',s?'CARE Survey 2024, graf 24':'CARE Survey 2024, figure 24')}
+</div>
+<div class="iwoc-chart"><h3>${s?'Podiel ľudí žijúcich s partnerom, ktorí vnímajú domáce práce ako rovnomerne rozdelené':'Share of people living with a partner who consider household chores equally divided'}</h3>
+${bars([['',26,41]])}
+${source(survey,'EIGE, CARE Survey 2024',s?'správa 2026, graf 39':'2026 report, figure 39')}
+</div><p class="iwoc-conclusion">${tx('cats_conclusion')}</p></div></section>
+<section class="iwoc-wrap iwoc-feature iwoc-reverse iwoc-rust">
+${illustration(iwoc.panda_photo,s?'Panda červená s účtami – Pay the bills or enjoy the candlelight.':'Red panda with bills – Pay the bills or enjoy the candlelight.')}
+<div class="iwoc-feature-copy"><h2>${tx('panda_title')}</h2>${paras(L(iwoc,'panda_text'))}
+<div class="iwoc-chart"><h3>${s?'Priemerný denný čas venovaný domácim prácam u zamestnaných ľudí':'Average daily time spent on housework among employed people'}</h3>
+${bars([['',2.3,1.6]],3,'h')}
+<p class="iwoc-chart-unit">${s?'Stupnica: 0 – 3 hodiny':'Scale: 0–3 hours'}</p>
+${source(index21,'EIGE Gender Equality Index 2021')}
+</div>
+<div class="iwoc-chart"><h3>${s?'Zamestnaní ľudia pravidelne vykonávajúci neplatené domáce práce':'Employed people regularly doing unpaid housework'}</h3>
+<p class="iwoc-chart-unit">${s?'Denne alebo niekoľkokrát týždenne':'Daily or several times a week'}</p>
+${bars([['',93,53]])}
+${source(index21,'EIGE Gender Equality Index 2021')}
+</div></div></section>
+<section class="iwoc-wrap iwoc-feature iwoc-visual">
+${illustration(iwoc.otter_photo,s?'Vydra s toastom – Cook today or romanticise toast.':'Otter with toast – Cook today or romanticise toast.')}
+<div class="iwoc-feature-copy"><h2>${tx('visual_title')}</h2>${paras(L(iwoc,'visual_text'))}</div>
+</section>
+<section class="iwoc-wrap iwoc-merch"><div class="iwoc-merch-copy"><h2>${tx('merch_title')}</h2>${paras(L(iwoc,'merch_text'))}</div><figure>${gallery(iwoc.shirts,shirtAlts,'iwoc-shirts')}<figcaption>${tx('shirts_caption')}</figcaption></figure></section>
+<p class="center back"><a class="link" href="${c.href('')}#areas">← ${t.back_home}</a></p>
+</article>`;
+}
+
 // ---------- pages ----------
 function pages(lang) {
   const t = UI[lang];
@@ -221,15 +281,20 @@ ${invitation(c)}` });
 
   render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
 ${creativeBlock(c, { full: true })}
-${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${creative.project_slides?.length ? `<p class="center"><a class="link" href="${c.href(`creative/${slugify(creative.project_slug || 'essay')}/`)}">${t.project} →</a></p>` : ''}</section>` : ''}
+${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${iwocArea ? `<p class="center"><a class="link" href="${c.href('areas/autorsky-projekt/')}">${t.project} →</a></p>` : ''}</section>` : ''}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
 
-  if (creative.project_slides?.length) render(lang, `creative/${slugify(creative.project_slug || 'essay')}/`, { title: L(creative, 'project_title'), description: L(creative, 'project_text').split('\n')[0], image: creative.project_slides[0], body: (c) => `${heading(L(creative, 'project_title'), L(creative, 'project_text'))}
-<section class="wide slides">${grid(c, creative.project_slides, L(creative, 'project_title'))}</section>
-${creative.design?.length ? `<section class="design">${grid(c, creative.design, L(creative, 'design_title'))}</section>` : ''}
-<p class="center back"><a class="link" href="${c.href('creative/')}">← ${t.back}</a></p>${invitation(c)}` });
+  // Legacy essay URL stays available for existing links.
+  if (iwocArea) render(lang, `creative/${slugify(creative.project_slug || 'essay')}/`, {
+    title: L(iwocArea, 'title'), description: L(iwocArea, 'text'), image: iwocArea.photo, canonicalRoute: 'areas/autorsky-projekt/',
+    body: c => iwocBody(c, L(iwocArea, 'title'))
+  });
 
   for (const x of areas) {
+    if (x.slug === 'autorsky-projekt') {
+      render(lang, 'areas/autorsky-projekt/', { title: L(x, 'title'), description: L(x, 'text'), image: x.photo, body: c => iwocBody(c, L(x, 'title')) });
+      continue;
+    }
     render(lang, `areas/${x.slug}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
 ${heading(L(x, 'title'), x.series ? (x[`detail_text_${lang}`] || '') : L(x, 'text'))}
 ${x.photos?.length ? `<section class="wide">${grid(c, x.photos, L(x, 'title'))}</section>` : (x.sections || []).some(s => s.photos?.length) ? '' : `<p class="center">${t.area_soon}</p>`}
@@ -292,7 +357,7 @@ const wanted = new Set([home.hero_image, home.intro_image, about.photo, contact.
   ...(home.featured_photos || []), ...galleries.flatMap(g => [g.cover, ...(g.photos || [])]),
   ...posts.flatMap(p => [p.cover, ...(p.photos || [])]), ...(reviews.items || []).map(r => r.photo),
   ...(education.schools || []).map(x => x.logo), ...(education.certificates || []).map(x => x.image),
-  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(creative.project_slides || []), ...areas.flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
+  ...(partners.items || []).map(x => x.logo), ...(creative.photos || []), ...(creative.design || []), ...(iwoc.caps || []), iwoc.cats_photo, iwoc.panda_photo, iwoc.otter_photo, ...(iwoc.shirts || []), ...areas.flatMap(x => [x.photo, ...(x.photos || []), ...(x.sections || []).flatMap(s => s.photos || [])])]);
 for (const src of wanted) await prepare(src);
 
 for (const f of ['style.css', 'site.js']) fs.copyFileSync(`assets/${f}`, `${DIST}/assets/${f}`);

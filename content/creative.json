@@ -31,7 +31,6 @@
     "/media/neviditelna-vaha-starostlivosti/plagat-macka.jpg",
     "/media/neviditelna-vaha-starostlivosti/plagat-panda.jpg",
     "/media/neviditelna-vaha-starostlivosti/plagat-vydra.jpg",
-    "/media/neviditelna-vaha-starostlivosti/plagat-medvedik.jpg",
     "/media/neviditelna-vaha-starostlivosti/ciapka-vydra.jpg",
     "/media/neviditelna-vaha-starostlivosti/ciapky.jpg",
     "/media/neviditelna-vaha-starostlivosti/ciapka-panda.jpg",
@@ -39,14 +38,9 @@
     "/media/neviditelna-vaha-starostlivosti/tricko-obojstranne.jpg"
   ],
   "project_slug": "essay",
-  "project_title_sk": "Vizuálna esej o neviditeľnej práci",
-  "project_title_en": "A visual essay on invisible work",
-  "project_text_sk": "Niektorá práca je dobre vidieť. Starostlivosť často nie. Skrýva sa v rutinách, pripomienkach, plánovaní, organizovaní, emočnej podpore a v jednoduchom všímaní si, čo treba urobiť.\n\nTáto vizuálna esej skúma neplatenú a často neviditeľnú prácu, ktorá drží každodenný život v chode – cez dáta, jemný humor a rodovo neutrálne zvieracie postavičky.",
-  "project_text_en": "Some work is easy to see. Care often isn't. It hides in routines, reminders, planning, organising, emotional support and simply noticing what needs to be done.\n\nThis visual essay explores the unpaid and often invisible work that keeps everyday life running – through data, gentle humour and gender-neutral animal characters.",
-  "project_slides": [
-    "/media/neviditelna-vaha-starostlivosti/slide-2.jpg",
-    "/media/neviditelna-vaha-starostlivosti/slide-3.jpg",
-    "/media/neviditelna-vaha-starostlivosti/slide-4.jpg",
-    "/media/neviditelna-vaha-starostlivosti/slide-1.jpg"
-  ]
+  "project_title_sk": "Neviditeľná váha starostlivosti",
+  "project_title_en": "The Invisible Weight of Care",
+  "project_text_sk": "Niektoré formy práce sú na prvý pohľad viditeľné. Starostlivosť medzi ne často nepatrí. Skrýva sa v každodenných rutinách, plánovaní, organizovaní, emocionálnej podpore či v samotnom uvedomovaní si toho, čo treba urobiť.\n\nTáto vizuálna esej skúma neplatenú a často neviditeľnú prácu prostredníctvom dát, jemného humoru a rodovo neutrálnych zvieracích postáv.",
+  "project_text_en": "Some forms of work are easy to see. Care often isn't. It hides in daily routines, planning, organising, emotional support and simply noticing what needs to be done.\n\nThis visual essay explores unpaid and often invisible work through data, gentle humour and gender-neutral animal characters.",
+  "project_slides": []
 }
