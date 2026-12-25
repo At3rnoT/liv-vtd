@@ -330,8 +330,8 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-head { max-width:76rem; padding-bottom:clamp(.75rem,1.5vw,1.25rem); }
 .iwoc-head .kicker { margin-bottom:1.2rem; }
 .iwoc-head h1 { margin-bottom:1.6rem; }
-.iwoc-intro { max-width:47rem; margin-inline:auto; }
-.iwoc-intro p { margin:0 auto 1em; max-width:47rem; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.85; }
+.iwoc-intro { max-width:62rem; margin-inline:auto; }
+.iwoc-intro p { margin:0 auto 1em; max-width:62rem; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.85; }
 .iwoc-wrap { width:min(100%, 83rem); margin-inline:auto; padding-inline:var(--pad); }
 .iwoc figure { margin:0; }
 .iwoc figcaption { margin-top:.75rem; color:var(--iwoc-secondary); font-size:.75rem; line-height:1.65; }
