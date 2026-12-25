@@ -372,12 +372,14 @@ img.lq { background-size:cover; background-position:center; }
 .iwoc-fill.men { background:var(--iwoc-men); }
 .iwoc-conclusion { border-left:2px solid var(--iwoc-women); padding-left:1rem; margin-top:.7rem !important; color:var(--cream) !important; }
 .iwoc-visual { align-items:center; }
+.iwoc-visual .iwoc-art { order:-1; }
 .iwoc-visual .iwoc-art .iwoc-img { max-width:25rem; }
 .iwoc-merch-copy { max-width:44rem; margin:0 auto clamp(1.5rem,2.5vw,2rem); text-align:center; }
 .iwoc-merch-copy p { color:var(--iwoc-secondary); }
 .iwoc .back { margin:0 0 3.5rem; }
 @media (max-width: 860px) {
   .iwoc-feature { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .iwoc-visual .iwoc-art { order:0; }
   .iwoc-feature-copy { max-width:40rem; margin-inline:auto; width:100%; }
   .iwoc-art .iwoc-img { max-width:28rem; }
   .iwoc-reverse .iwoc-art, .iwoc-reverse .iwoc-feature-copy { grid-column:auto; grid-row:auto; }
