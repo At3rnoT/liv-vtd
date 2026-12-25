@@ -35,7 +35,9 @@ const education = read('content/education.json');
 const partners = read('content/partners.json');
 const creative = read('content/creative.json');
 const iwoc = read('content/iwoc.json');
-const iwocArea = areas.find(a => a.slug === 'autorsky-projekt');
+const iwocSlug = 'neviditelna-vaha-starostlivosti';
+const iwocRoute = `areas/${iwocSlug}/`;
+const iwocArea = areas.find(a => a.slug === iwocSlug);
 const services = read('content/services.json');
 const galleries = folder('content/galleries').filter(g => g.published !== false)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title_sk).localeCompare(String(b.title_sk)));
@@ -290,18 +292,26 @@ ${invitation(c)}` });
 
   render(lang, 'creative/', { title: t.creative, image: creative.photos?.[0], body: (c) => `${heading(L(creative, 'title'), L(creative, 'intro'))}
 ${creativeBlock(c, { full: true })}
-${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${iwocArea ? `<p class="center"><a class="link" href="${c.href('areas/autorsky-projekt/')}">${t.project} →</a></p>` : ''}</section>` : ''}
+${creative.design?.length ? `<section class="design"><h2 class="center">${esc(L(creative, 'design_title'))}</h2>${L(creative, 'design_text') ? `<p class="center sub">${esc(L(creative, 'design_text'))}</p>` : ''}${grid(c, creative.design, L(creative, 'design_title'))}${iwocArea ? `<p class="center"><a class="link" href="${c.href(iwocRoute)}">${t.project} →</a></p>` : ''}</section>` : ''}
 ${galleries.length ? `<section class="band"><h2 class="center">${t.albums}</h2>${cards(c, galleries, 'portfolio', galleryKicker)}</section>` : ''}${invitation(c)}` });
 
-  // Legacy essay URL stays available for existing links.
-  if (iwocArea) render(lang, `creative/${slugify(creative.project_slug || 'essay')}/`, {
-    title: L(iwocArea, 'title'), description: L(iwocArea, 'text'), image: iwocArea.photo, canonicalRoute: 'areas/autorsky-projekt/',
-    body: c => iwocBody(c, L(iwocArea, 'title'))
-  });
+  // Former essay addresses redirect to the project’s canonical address.
+  if (iwocArea) {
+    const prefix = lang === 'en' ? 'en/' : '';
+    const base = String(S.site_url || '').replace(/\/$/, '');
+    for (const oldRoute of ['areas/autorsky-projekt/', `creative/${slugify(creative.project_slug || 'essay')}/`]) {
+      const dir = prefix + oldRoute;
+      const root = '../'.repeat(dir.split('/').filter(Boolean).length);
+      const target = root + prefix + iwocRoute + (PREVIEW ? 'index.html' : '');
+      const out = path.join(DIST, dir);
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(L(iwocArea, 'title'))}</title><link rel="canonical" href="${esc(base + '/' + prefix + iwocRoute)}"><meta http-equiv="refresh" content="0; url=${esc(target)}"></head><body><a href="${esc(target)}">${esc(L(iwocArea, 'title'))}</a></body></html>`);
+    }
+  }
 
   for (const x of areas) {
-    if (x.slug === 'autorsky-projekt') {
-      render(lang, 'areas/autorsky-projekt/', { title: L(x, 'title'), description: L(x, 'text'), image: x.photo, body: c => iwocBody(c, L(x, 'title')) });
+    if (x.slug === iwocSlug) {
+      render(lang, iwocRoute, { title: L(x, 'title'), description: L(x, 'text'), image: x.photo, body: c => iwocBody(c, L(x, 'title')) });
       continue;
     }
     render(lang, `areas/${x.slug}/`, { title: L(x, 'title'), description: L(x, 'text'), image: x.photos?.[0] || x.photo, body: (c) => `
